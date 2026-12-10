@@ -1,0 +1,127 @@
+/* Router and page rendering for the textbook */
+(function () {
+  "use strict";
+  const app = document.getElementById("app");
+  const chips = document.getElementById("chips");
+  const CH = () => BOOK.chapters.slice().sort((a, b) => a.n - b.n);
+
+  const probCount = (c) => c.sections.reduce((s, x) => s + (x.probs ? x.probs.length : 0), 0);
+  const solvedIn = (c) => { const s = BOOK.store.get("solved", {}); return Object.keys(s).filter((k) => k.startsWith(c.id + "-")).length; };
+
+  function navChips(cur) {
+    chips.innerHTML = CH().map((c) => `<a class="chip" href="#${c.id}" ${cur === c.id ? 'aria-current="page"' : ""}><b>${c.n}</b>${c.short}</a>`).join("") +
+      `<a class="chip" href="#formulas" ${cur === "formulas" ? 'aria-current="page"' : ""}>Formula sheet</a>`;
+    const a = chips.querySelector("[aria-current]");
+    if (a) a.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
+  const HERO_ART = `<svg viewBox="0 0 560 360" role="img" aria-label="A growth curve on graph paper with a tangent line and rectangles underneath">
+    <defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#dfe6f6" stroke-width="1"/></pattern>
+    <pattern id="gp5" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#c4cff0" stroke-width="1.3"/></pattern></defs>
+    <rect width="560" height="360" fill="#fff"/><rect width="560" height="360" fill="url(#gp)"/><rect width="560" height="360" fill="url(#gp5)"/>
+    <g id="bars"></g>
+    <line x1="40" y1="320" x2="540" y2="320" stroke="#16202c" stroke-width="2"/><line x1="40" y1="20" x2="40" y2="320" stroke="#16202c" stroke-width="2"/>
+    <path id="curve" fill="none" stroke="#1f47d6" stroke-width="4.5" stroke-linecap="round"/>
+    <line id="tan" stroke="#d81b72" stroke-width="3" stroke-linecap="round"/>
+    <circle id="pt" r="8" fill="#d81b72" stroke="#fff" stroke-width="3"/>
+    <text x="356" y="62" font-family="Kalam,cursive" font-size="22" fill="#1f47d6">carrying capacity</text>
+    <line x1="40" y1="70" x2="540" y2="70" stroke="#1f47d6" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <text id="tl" font-family="Kalam,cursive" font-size="22" fill="#d81b72">fastest growth</text>
+    <text x="60" y="300" font-family="Kalam,cursive" font-size="21" fill="#7a6400">area = total change</text>
+  </svg>`;
+  function drawHeroArt(root) {
+    const L = 250, A = 30, k = 0.02;
+    const f = (t) => L / (1 + A * Math.exp(-k * t));
+    const X = (t) => 40 + t, Y = (p) => 320 - p;
+    let d = "";
+    for (let t = 0; t <= 500; t += 4) d += (t ? "L" : "M") + X(t) + " " + Y(f(t)).toFixed(1);
+    root.querySelector("#curve").setAttribute("d", d);
+    let bars = "";
+    for (let t = 0; t < 160; t += 20) bars += `<rect x="${X(t)}" y="${Y(f(t + 20))}" width="20" height="${f(t + 20)}" fill="#ffe95c" stroke="#c9a800" stroke-width="1"/>`;
+    root.querySelector("#bars").innerHTML = bars;
+    const ti = Math.log(A) / k, m = (L * k) / 4, x0 = X(ti), y0 = Y(L / 2);
+    const tan = root.querySelector("#tan");
+    tan.setAttribute("x1", x0 - 110); tan.setAttribute("y1", y0 + 110 * m); tan.setAttribute("x2", x0 + 110); tan.setAttribute("y2", y0 - 110 * m);
+    root.querySelector("#pt").setAttribute("cx", x0); root.querySelector("#pt").setAttribute("cy", y0);
+    const tl = root.querySelector("#tl"); tl.setAttribute("x", x0 + 16); tl.setAttribute("y", y0 + 30);
+  }
+
+  function home() {
+    navChips("");
+    document.title = "MAT 1193 Calculus Textbook";
+    const rows = CH().map((c) => {
+      const n = probCount(c), s = solvedIn(c);
+      return `<a class="tocc" href="#${c.id}"><div class="num">${c.n}</div><div><h3>${c.title}</h3><p>${c.topics}</p>
+        <div class="prog" aria-hidden="true"><i style="width:${n ? (s / n) * 100 : 0}%"></i></div><div class="progt">${s} of ${n} practice problems solved</div></div></a>`;
+    }).join("");
+    app.innerHTML = `<section class="hero"><div class="heroin"><div>
+      <div class="lead">MAT 1193 · Calculus for the Biosciences</div>
+      <h1>Calculus for the life sciences, one rate of change at a time</h1>
+      <p>Eight chapters built from our lecture notes, groupwork and homework. Every chapter has worked examples, graphs you can move, and practice problems that check your answer as you type.</p>
+      <a class="cta" href="#ch1">Start with Chapter 1</a>
+      </div><div class="art">${HERO_ART}</div></div></section>
+      <div class="wrap"><div class="homegrid"><div><h2>Chapters</h2><div class="toc">${rows}</div></div>
+      <aside class="side"><h3>How to use this book</h3>
+        <ul><li>Read a section, then open each <b>worked example</b>. Try it on paper before you click "Show the work".</li>
+        <li>Move the sliders and drag the points in every <b>Try it</b> graph.</li>
+        <li>Finish the <b>practice</b> at the end of each section. Answers are checked instantly; progress is saved in this browser.</li>
+        <li>Keep the <a href="#formulas">formula sheet</a> open while you do homework.</li></ul>
+        <h3>Typing answers</h3>
+        <p class="inputhelp">Use <code>^</code> for powers, <code>sqrt( )</code>, <code>ln( )</code> and <code>e^(2x)</code>. Put exponents in parentheses: <code>e^(-0.14t)</code>. Fractions like <code>128/3</code> are fine for numbers. For antiderivatives, <code>+ C</code> is optional.</p>
+        <h3>What this course covers</h3>
+        <p class="inputhelp">Algebra, rates of change, derivatives and their uses, accumulation, antiderivatives, definite integrals and differential equations, all with biology applications. This course does not use trigonometry, integration by substitution or integration by parts.</p>
+      </aside></div></div>`;
+    drawHeroArt(app.querySelector(".art svg"));
+    window.scrollTo(0, 0);
+  }
+
+  function chapter(c) {
+    navChips(c.id);
+    document.title = `Ch ${c.n} ${c.short} · MAT 1193`;
+    const list = CH(), i = list.indexOf(c), prev = list[i - 1], next = list[i + 1];
+    app.innerHTML = `<header class="chead"><div class="cheadin"><div class="lead">Chapter ${c.n}</div><h1>${c.title}</h1><p>${c.intro}</p><div class="src">Built from ${c.src}</div>
+      <nav class="secnav" aria-label="Sections">${c.sections.map((s, k) => `<button data-go="s-${s.id}">${c.n}.${k + 1} ${s.t}</button>`).join("")}</nav></div></header>
+      <main class="book">${c.sections.map((s, k) => `<section class="sec" id="s-${s.id}"><h2><span class="sn">${c.n}.${k + 1}</span>${s.t}</h2>${s.html}
+        ${s.probs && s.probs.length ? `<div class="practice"><h3>Practice ${c.n}.${k + 1}</h3><div class="plist" data-sec="${s.id}"></div></div>` : ""}</section>`).join("")}
+      <nav class="pager">${prev ? `<a href="#${prev.id}"><small>Previous</small>Chapter ${prev.n}: ${prev.title}</a>` : `<a href="#home"><small>Back to</small>All chapters</a>`}
+      ${next ? `<a class="nx" href="#${next.id}"><small>Next</small>Chapter ${next.n}: ${next.title}</a>` : `<a class="nx" href="#formulas"><small>Next</small>Formula sheet</a>`}</nav></main>`;
+    BOOK.tex(app.querySelector(".chead"));
+    BOOK.tex(app.querySelector(".book"));
+    app.querySelectorAll("[data-widget]").forEach((el) => {
+      el.classList.add("widget");
+      try { BOOK.widgets[el.dataset.widget](el); } catch (e) { el.textContent = "This graph could not load."; console.error(e); }
+    });
+    c.sections.forEach((s) => {
+      const host = app.querySelector(`.plist[data-sec="${s.id}"]`);
+      if (host) BOOK.renderProblems(host, c.id, s.id, s.probs);
+    });
+    app.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.go).scrollIntoView({ behavior: "smooth" })));
+    app.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+      const t = document.getElementById(b.dataset.copy).textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch (e) { b.textContent = "Select the code and copy it"; }
+      setTimeout(() => (b.textContent = "Copy code"), 2000);
+    }));
+    window.scrollTo(0, 0);
+  }
+
+  function formulas() {
+    navChips("formulas");
+    document.title = "Formula sheet · MAT 1193";
+    app.innerHTML = `<header class="chead"><div class="cheadin"><div class="lead">Reference</div><h1>Formula sheet</h1><p>Every rule from the eight chapters on one page. No trig, no substitution, no integration by parts.</p></div></header><main class="book">${BOOK.formulas}</main>`;
+    BOOK.tex(app);
+    window.scrollTo(0, 0);
+  }
+
+  function route() {
+    const h = location.hash.slice(1);
+    const c = CH().find((x) => x.id === h);
+    if (c) chapter(c);
+    else if (h === "formulas") formulas();
+    else home();
+  }
+  window.addEventListener("hashchange", route);
+  document.addEventListener("solved", () => {});
+  function start() { route(); }
+  if (window.renderMathInElement) start();
+  else window.addEventListener("load", start);
+})();
