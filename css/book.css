@@ -14,7 +14,7 @@
 --penink:#ffffff;
 --hi:light-dark(#ffe95c,#5a4f0c);
 --hiink:light-dark(#16202c,#fff6c4);
---pink:light-dark(#d81b72,#ff6fae);
+--pink:light-dark(#c0175f,#ff6fae);
 --pinkbg:light-dark(#fde7f1,#3a1428);
 --soft:light-dark(#f4f6fc,#141c2d);
 --line:light-dark(#d3d9e8,#26324a);
@@ -38,7 +38,13 @@ li{margin:4px 0}
 mark{background:var(--hi);color:var(--hiink);padding:0 4px;border-radius:3px}
 mark.pink{background:var(--pinkbg);color:var(--pink);outline:2px solid var(--pink);outline-offset:-2px}
 .muted{color:var(--muted)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--pen);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:10px}
+.kbd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin:4px 0 10px}
+.kbd label{display:flex;flex-direction:column;font-size:14px;gap:2px}
+.kbd input{width:5.5em;font:16px "Source Sans 3",sans-serif;min-height:44px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 .paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 
 /* top bar */
@@ -175,7 +181,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:ro
 .pt.pink{fill:var(--pink)}
 .pt.big{r:7}
 .pt.hollow{fill:var(--bg);stroke:var(--pink);stroke-width:3}
-.rc{fill:var(--hi);stroke:#c9a800;stroke-width:1;opacity:.85}
+.rc{fill:var(--hi);stroke:light-dark(#7a6400,#ffe95c);stroke-width:1.5;opacity:.9}
 .ar{fill:var(--hi);opacity:.9}
 .ar.neg{fill:var(--pinkbg)}
 .sgrow{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}

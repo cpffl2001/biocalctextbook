@@ -289,17 +289,17 @@ window.BOOK = window.BOOK || { chapters: [], widgets: {} };
       const done = solved[id];
       let input;
       if (pr.type === "mc") {
-        input = `<div class="mc" role="radiogroup">${pr.choices.map((c, k) => `<label class="opt"><input type="radio" name="${id}" value="${k}"><span>${c}</span></label>`).join("")}</div>`;
+        input = `<div class="mc" role="radiogroup" aria-labelledby="q-${id}">${pr.choices.map((c, k) => `<label class="opt"><input type="radio" name="${id}" value="${k}"><span>${c}</span></label>`).join("")}</div>`;
       } else {
         const ph = pr.type === "num" ? "Number" : pr.type === "anti" ? "Antiderivative, e.g. x^3/3" : "Expression, e.g. 3x^2 + e^(2x)";
-        input = `<div class="row"><label class="sr" for="in-${id}">Your answer</label><input id="in-${id}" class="ans" type="text" inputmode="${pr.type === "num" ? "decimal" : "text"}" autocomplete="off" spellcheck="false" placeholder="${ph}">${pr.unit ? `<span class="unit">${pr.unit}</span>` : ""}</div>`;
+        input = `<div class="row"><label class="sr" for="in-${id}">Your answer to problem ${i + 1}</label><input id="in-${id}" class="ans" type="text" aria-describedby="q-${id} fb-${id}" inputmode="${pr.type === "num" ? "decimal" : "text"}" autocomplete="off" spellcheck="false" placeholder="${ph}">${pr.unit ? `<span class="unit">${pr.unit}</span>` : ""}</div>`;
       }
       return `<div class="prob${done ? " done" : ""}" data-i="${i}" id="p-${id}">
-        <div class="pq"><span class="pn">${i + 1}</span><div>${pr.q}</div></div>
+        <div class="pq"><span class="pn" aria-hidden="true">${i + 1}</span><div id="q-${id}"><span class="sr">Problem ${i + 1}. </span>${pr.q}</div></div>
         ${input}
-        <div class="pb"><button class="btn check">Check</button>${pr.hint ? `<button class="btn ghost hint">Hint</button>` : ""}<button class="btn ghost show">Show solution</button><span class="fb" aria-live="polite"></span></div>
-        ${pr.hint ? `<div class="hintbox" hidden>${pr.hint}</div>` : ""}
-        <div class="sol" hidden>${pr.sol || ""}</div>
+        <div class="pb"><button class="btn check">Check</button>${pr.hint ? `<button class="btn ghost hint" aria-expanded="false" aria-controls="h-${id}">Hint</button>` : ""}<button class="btn ghost show" aria-expanded="false" aria-controls="s-${id}">Show solution</button><span class="fb" id="fb-${id}" role="status"></span></div>
+        ${pr.hint ? `<div class="hintbox" id="h-${id}" hidden>${pr.hint}</div>` : ""}
+        <div class="sol" id="s-${id}" hidden>${pr.sol || ""}</div>
       </div>`;
     }).join("");
     BOOK.tex(host);
@@ -335,6 +335,7 @@ window.BOOK = window.BOOK || { chapters: [], widgets: {} };
         if (msg) { fb.textContent = msg; fb.className = "fb warn"; return; }
         fb.textContent = ok ? "Correct!" : "Not yet. Check your work or try the hint.";
         fb.className = "fb " + (ok ? "good" : "bad");
+        if (inp) inp.setAttribute("aria-invalid", String(!ok));
         if (ok) {
           el.classList.add("done");
           const s = BOOK.store.get("solved", {});
@@ -346,11 +347,12 @@ window.BOOK = window.BOOK || { chapters: [], widgets: {} };
       el.querySelector(".check").addEventListener("click", check);
       if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
       const hb = el.querySelector(".hint");
-      if (hb) hb.addEventListener("click", () => { el.querySelector(".hintbox").hidden = false; });
+      if (hb) hb.addEventListener("click", () => { const h = el.querySelector(".hintbox"); h.hidden = !h.hidden; hb.setAttribute("aria-expanded", String(!h.hidden)); });
       el.querySelector(".show").addEventListener("click", (e) => {
         const s = el.querySelector(".sol");
         s.hidden = !s.hidden;
         e.target.textContent = s.hidden ? "Show solution" : "Hide solution";
+        e.target.setAttribute("aria-expanded", String(!s.hidden));
       });
     });
   };

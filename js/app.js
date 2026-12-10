@@ -68,6 +68,8 @@
         <li>Keep the <a href="#formulas">formula sheet</a> open while you do homework.</li></ul>
         <h3>Typing answers</h3>
         <p class="inputhelp">Use <code>^</code> for powers, <code>sqrt( )</code>, <code>ln( )</code> and <code>e^(2x)</code>. Put exponents in parentheses: <code>e^(-0.14t)</code>. Fractions like <code>128/3</code> are fine for numbers. For antiderivatives, <code>+ C</code> is optional.</p>
+        <h3>Accessibility</h3>
+        <p class="inputhelp">Math is readable by screen readers. Every graph works with the keyboard (Tab to a slider, then use the arrow keys) and writes its results out as text below it. Answer feedback is announced. The pages follow your system's dark mode and reduced-motion settings and work when zoomed to 200%.</p>
         <h3>What this course covers</h3>
         <p class="inputhelp">Algebra, rates of change, derivatives and their uses, accumulation, antiderivatives, definite integrals and differential equations, all with biology applications. This course does not use trigonometry, integration by substitution or integration by parts.</p>
       </aside></div></div>`;
@@ -90,12 +92,15 @@
     app.querySelectorAll("[data-widget]").forEach((el) => {
       el.classList.add("widget");
       try { BOOK.widgets[el.dataset.widget](el); } catch (e) { el.textContent = "This graph could not load."; console.error(e); }
+      el.setAttribute("role", "group");
+      el.setAttribute("aria-label", "Interactive graph");
+      el.querySelectorAll(".fig>svg").forEach((s) => { s.setAttribute("role", "img"); s.setAttribute("aria-label", DESC[el.dataset.widget] || "Interactive graph. Results are written out below it."); });
     });
     c.sections.forEach((s) => {
       const host = app.querySelector(`.plist[data-sec="${s.id}"]`);
       if (host) BOOK.renderProblems(host, c.id, s.id, s.probs);
     });
-    app.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.go).scrollIntoView({ behavior: "smooth" })));
+    app.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { const t = document.getElementById(b.dataset.go); t.scrollIntoView({ behavior: reduce() ? "auto" : "smooth" }); const h2 = t.querySelector("h2"); h2.setAttribute("tabindex", "-1"); h2.focus({ preventScroll: true }); }));
     app.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
       const t = document.getElementById(b.dataset.copy).textContent;
       try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch (e) { b.textContent = "Select the code and copy it"; }
@@ -112,14 +117,38 @@
     window.scrollTo(0, 0);
   }
 
+  const DESC = {
+    line: "Graph of a straight line through two points on a coordinate grid. Move the points by dragging or with the number boxes; the slope and equation are written out below the graph.",
+    expo: "Graph of an exponential model over 30 years with the doubling or halving point marked. The model, growth rate and doubling time are written out below.",
+    secant: "Graph of a function with a secant line through two points and the dashed tangent line at the first point. The secant slope, tangent slope and a table of slopes are written out below.",
+    deriv: "Two stacked graphs: the function f with its tangent line at x, and below it the derivative f prime with the matching point. The values at x are written out below.",
+    tla: "Graph of the fish diet model with its tangent line at the known weight and the predicted point. The prediction, actual value and error are written out below.",
+    analyze: "Graph of the function with local maximum, minimum and inflection points marked; rising parts blue, falling parts pink. Sign charts and the critical and inflection points are listed below.",
+    models: "Graph of a surge or logistic curve with its peak or fastest-growth point marked. The key values are written out below.",
+    riemann: "Rectangles under a rate curve for a left or right sum. The rectangle width, left sum, right sum and exact area are written out below.",
+    family: "Several vertical shifts of one antiderivative with the chosen one highlighted. The formula is written out below.",
+    ftc: "Graph of the integrand with the area from a to b shaded. The antiderivative and the value of the integral are written out below.",
+    euler: "Euler's method points and the exact solution curve. The final estimate, exact value and a full step table are written out below."
+  };
+  const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function focusTop(first) {
+    if (first) return;
+    const h = app.querySelector("h1");
+    if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+  }
+  let firstRoute = true;
   function route() {
     const h = location.hash.slice(1);
     const c = CH().find((x) => x.id === h);
+    if (h === "app") { app.focus(); return; }
     if (c) chapter(c);
     else if (h === "formulas") formulas();
     else home();
+    focusTop(firstRoute);
+    firstRoute = false;
   }
   window.addEventListener("hashchange", route);
+  document.getElementById("skiplink").addEventListener("click", (e) => { e.preventDefault(); app.focus(); app.scrollIntoView(); });
   document.addEventListener("solved", () => {});
   function start() { route(); }
   if (window.renderMathInElement) start();

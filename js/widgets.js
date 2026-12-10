@@ -24,14 +24,21 @@
     host.querySelectorAll("input,select").forEach((el) => el.addEventListener("input", fn));
   }
   const val = (host, id) => +host.querySelector("#" + id).value;
-  const show = (host, id, s) => { const b = host.querySelector(`[data-for="${id}"]`); if (b) b.textContent = s; };
+  const show = (host, id, s) => { const b = host.querySelector(`[data-for="${id}"]`); if (b) b.textContent = s; const r = host.querySelector("#" + id); if (r) r.setAttribute("aria-valuetext", String(s)); };
   let uid = 0;
   const U = (p) => p + "-" + ++uid;
 
   /* 1. Line through two points */
   W.line = function (host) {
-    const s = shell(host, "Drag the two points", "", "");
+    const ids = ["x1", "y1", "x2", "y2"].map(U);
+    const s = shell(host, "Drag the two points, or type their coordinates", `<div class="kbd">${["x₁", "y₁", "x₂", "y₂"].map((l, k) => `<label for="${ids[k]}">${l}<input id="${ids[k]}" type="number" step="0.5" min="${k % 2 ? -7 : -6}" max="${k % 2 ? 7 : 6}"></label>`).join("")}</div>`, "");
     let A = [-1, 3], B = [2, -5], which = 0;
+    const boxes = ids.map((i) => host.querySelector("#" + i));
+    boxes.forEach((b) => b.addEventListener("change", () => {
+      const v = boxes.map((x) => +x.value);
+      if (v.some((n) => !isFinite(n)) || (v[0] === v[2] && v[1] === v[3])) return;
+      A = [Math.max(-6, Math.min(6, v[0])), Math.max(-7, Math.min(7, v[1]))]; B = [Math.max(-6, Math.min(6, v[2])), Math.max(-7, Math.min(7, v[3]))]; upd();
+    }));
     const st = BOOK.plot(s.fig, () => ({ x: [-6, 6], y: [-7, 7] }), (P) => {
       const m = (B[1] - A[1]) / (B[0] - A[0]);
       let g = isFinite(m) ? P.line(m, A[0], A[1], "c1") : P.vline(A[0], "c1");
@@ -50,6 +57,7 @@
     });
     function upd() {
       st.draw();
+      [A[0], A[1], B[0], B[1]].forEach((v, k) => { if (document.activeElement !== boxes[k]) boxes[k].value = v; });
       const dy = B[1] - A[1], dx = B[0] - A[0];
       if (dx === 0) { s.out.innerHTML = `Vertical line $x=${A[0]}$: the slope is undefined (you can't divide by a run of 0).`; BOOK.tex(s.out); return; }
       const m = dy / dx, b = A[1] - m * A[0];
