@@ -66,6 +66,7 @@ mark.pink{background:var(--pinkbg);color:var(--pink);outline:2px solid var(--pin
 .heroin{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{color:#fff}
 .hero p{font-size:18px;max-width:34em;color:#e7ecff}
+.hero .by{font:600 17px Lexend,sans-serif;color:#fff;margin:14px 0 10px}
 .hero .lead{font:600 15px Lexend,sans-serif;color:#ffe95c;margin-bottom:10px;letter-spacing:0}
 .hero .art{border-radius:10px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.25);background:#fff}
 .hero .art svg{display:block;width:100%;height:auto}

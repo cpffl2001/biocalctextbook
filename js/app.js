@@ -57,6 +57,7 @@
     app.innerHTML = `<section class="hero"><div class="heroin"><div>
       <div class="lead">MAT 1193 · Calculus for the Biosciences</div>
       <h1>Calculus for the life sciences, one rate of change at a time</h1>
+      <p class="by">By Cindy Roberts, Department of Mathematics, UTSA</p>
       <p>Eight chapters built from our lecture notes, groupwork and homework. Every chapter has worked examples, graphs you can move, and practice problems that check your answer as you type.</p>
       <a class="cta" href="#ch1">Start with Chapter 1</a>
       </div><div class="art">${HERO_ART}</div></div></section>

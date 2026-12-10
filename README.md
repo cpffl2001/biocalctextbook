@@ -1,5 +1,8 @@
 # MAT 1193 Calculus for the Biosciences: interactive textbook
 
+By Cindy Roberts, Department of Mathematics, UTSA. © 2026 Cindy Roberts.
+Built with assistance from Claude (Anthropic).
+
 A static site (no build step). To publish on GitHub Pages:
 1. Create a repository and upload everything in this folder (index.html, css/, js/) to its root.
 2. Settings > Pages > Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
