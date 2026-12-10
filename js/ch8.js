@@ -51,7 +51,7 @@ Exact solution: $T(t)=68+27e^{-0.06006t}$, so $T(8)\approx84.6991$ °F. Euler wa
 She drops below 86 °F at $t=\frac{\ln(18/27)}{-0.06006}\approx6.75$ hours, so before morning classes she is unconscious. Call for help!</div></div>
 <p>Try it in the Euler figure above: choose Newton's cooling and run it to 24 hours to see when she would reach 77 °F and 75 °F.</p>
 <h3>Running Euler's method in Python</h3>
-<p>The final project uses this code (paste it into any online Python compiler). Change the rate in <code>dy</code>, the solution in <code>f</code>, the start values and the step <code>h</code> for your own equation.</p>
+<p>The final project uses this code. Copy it and run it on the <a href="https://cpffl2001.github.io/calculus/python.html" target="_blank" rel="noopener">course Python page</a>. To use it for your own equation, change the rate in <code>dy</code>, the solution in <code>f</code>, the starting values and the step <code>h</code>.</p>
 <div class="codehead"><b>Python</b><button class="btn ghost" data-copy="pycode">Copy code</button></div>
 <pre id="pycode">import math
 import matplotlib.pyplot as plt
@@ -116,7 +116,45 @@ So $A\approx526.83$ and $Q=526.83+Ce^{-0.082t}$. $Q(0)=0$ gives $C=-526.83$:
 $$Q(t)=526.83\left(1-e^{-0.082t}\right)\qquad Q(1)\approx41.48\text{ mg}$$
 In the long run the drug level approaches the equilibrium of about 526.83 mg.</div></details>
 <details class="ex"><summary><h4>Example 8.8: Dead leaves</h4><span class="q">$\frac{dQ}{dt}=2-0.5Q$, $Q(0)=0$. Find the equilibrium. Does it depend on the starting amount?</span></summary><div class="work">
-$0=2-0.5Q\Rightarrow Q_{eq}=4$ g/cm². Solution $Q=4-4e^{-0.5t}$. The equilibrium comes only from the rate equation, so <b>no</b>, it does not depend on the initial condition.</div></details>`,
+$0=2-0.5Q\Rightarrow Q_{eq}=4$ g/cm². Solution $Q=4-4e^{-0.5t}$. The equilibrium comes only from the rate equation, so <b>no</b>, it does not depend on the initial condition.</div></details>
+<h3>Your turn: modify the Python code for the IV drug</h3>
+<p>Go back to the <button class="linkbtn" data-go="s-cooling">Newton's cooling Python code in 8.3</button> and change it so it runs Euler's method for the IV drug in Example 8.7, $\frac{dQ}{dt}=43.2-0.082Q$ with $Q(0)=0$, for 24 hours with a step of 1 hour. Run it on the <a href="https://cpffl2001.github.io/calculus/python.html" target="_blank" rel="noopener">course Python page</a>.</p>
+<ol><li>Which line holds the differential equation? Change it to the drug's rate. (Keep the letters: $x$ is hours and $y$ is mg of drug.)</li>
+<li>Which line holds the exact solution? Replace it with $Q(t)=526.83\left(1-e^{-0.082t}\right)$.</li>
+<li>Change the starting value, the end time and the axis labels.</li>
+<li>Run it. Your last Euler value should be about <b>459.24 mg</b>, and the exact value at 24 hours about <b>453.21 mg</b>. Is Euler too high or too low, and why?</li></ol>
+<details class="ex"><summary><h4>Check your code</h4><span class="q">Try it yourself first. Only the marked lines change.</span></summary><div class="work">
+<div class="codehead"><b>Python</b><button class="btn ghost" data-copy="pycode2">Copy code</button></div>
+<pre id="pycode2">import math
+import matplotlib.pyplot as plt
+
+# differential equation dy/dx = 43.2 - 0.082y          (changed)
+dy = lambda x, y: 43.2 - 0.082*y
+# exact solution 526.83(1 - e^(-0.082x))                (changed)
+f = lambda x: 526.83*(1 - math.exp(-0.082*x))
+
+# initialization                                        (xf and y changed)
+xi = 0; xf = 24; h = 1
+n = int((xf - xi)/h)
+x = 0; y = 0
+
+print('x \t\t y'); print('%.0f \t %.4f' % (x, y))
+x_plot = []; y_euler = []; y_analytical = []
+
+# Euler's method
+for i in range(1, n+1):
+    x_plot.append(x); y_euler.append(y); y_analytical.append(f(x))
+    y = y + dy(x, y)*h
+    x = x + h
+    print('%.0f \t %.4f' % (x, y))
+
+x_plot.append(x); y_euler.append(y); y_analytical.append(f(x))
+plt.plot(x_plot, y_euler, 'ro')
+plt.plot(x_plot, y_analytical)
+plt.legend(['Euler', 'Analytical'])
+plt.xlabel('hours'); plt.ylabel('mg of drug')          # (changed)
+plt.show()</pre>
+Euler runs a little <b>high</b>: the curve is concave down (leveling off toward 526.83 mg), so each tangent-line step overshoots. Check your numbers against the Euler figure in 8.2 by choosing the IV drug.</div></details>`,
         probs: [
           { q: R`Find the equilibrium of $\frac{dQ}{dt}=43.2-0.082Q$.`, type: "num", a: 43.2 / 0.082, tol: 0.05, unit: "mg", sol: R`$Q=\dfrac{43.2}{0.082}\approx526.83$ mg` },
           { q: R`Using $Q(t)=526.83(1-e^{-0.082t})$, how much drug is in the body after 12 hours?`, type: "num", a: (43.2 / 0.082) * (1 - Math.exp(-0.082 * 12)), tol: 0.1, unit: "mg", sol: R`$526.83(1-e^{-0.984})\approx329.9$ mg` },
