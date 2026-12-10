@@ -88,7 +88,7 @@
         ${s.probs && s.probs.length ? `<div class="practice"><h3>Practice ${c.n}.${k + 1}</h3><div class="plist" data-sec="${s.id}"></div></div>` : ""}</section>`).join("")}
       ${BOOK.fields && BOOK.fields[c.id] ? `<section class="sec" id="s-fields"><h2>Applications by field</h2><p>Pick your field to practice this chapter's ideas on problems from your area. You can switch fields at any time.</p>
         <div class="fields" role="group" aria-label="Choose a field">${BOOK.fieldNames.map(([k, l]) => `<button class="fbtn" data-field="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
-        <div class="practice"><div class="plist" id="fieldprobs" aria-live="polite"></div></div></section>` : ""}
+        <div id="fieldfig"></div><div class="practice"><div class="plist" id="fieldprobs" aria-live="polite"></div></div></section>` : ""}
       <nav class="pager">${prev ? `<a href="#${prev.id}"><small>Previous</small>Chapter ${prev.n}: ${prev.title}</a>` : `<a href="#home"><small>Back to</small>All chapters</a>`}
       ${next ? `<a class="nx" href="#${next.id}"><small>Next</small>Chapter ${next.n}: ${next.title}</a>` : `<a class="nx" href="#formulas"><small>Next</small>Formula sheet</a>`}</nav></main>`;
     BOOK.tex(app.querySelector(".chead"));
@@ -110,6 +110,8 @@
         BOOK.store.set("field", k);
         app.querySelectorAll(".fbtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.field === k)));
         BOOK.renderProblems(fhost, c.id, "f-" + k, BOOK.fields[c.id][k]);
+        const ff = app.querySelector("#fieldfig");
+        if (ff && BOOK.fig) ff.innerHTML = BOOK.fig("f-" + k, "fieldphoto");
       };
       app.querySelectorAll(".fbtn").forEach((b) => b.addEventListener("click", () => pick(b.dataset.field)));
       pick(BOOK.store.get("field", "bio"));

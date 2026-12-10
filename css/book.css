@@ -244,3 +244,5 @@ footer a{color:inherit}
 table.credits th,table.credits td{text-align:left;white-space:normal;font-variant-numeric:normal}
 table.credits td:first-child{width:96px}
 table.credits td:nth-child(2){min-width:180px}
+figure.photo.fieldphoto{max-width:520px;margin:14px auto 18px}
+figure.photo.fieldphoto img{max-height:340px}

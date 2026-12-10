@@ -42,10 +42,46 @@
       alt: "A white digital fever thermometer with a blue button lying on a light surface.",
       cap: "A digital thermometer. When the body is cooling, its temperature follows Newton's law of cooling.",
       title: "Thermometer (Fever)", by: "Alabama Cooperative Extension System", lic: "CC0 1.0 (public domain dedication)",
-      url: C + "Thermometer_(Fever)_(50838273611).jpg", ch: "Chapter 8, Newton's law of cooling" }
+      url: C + "Thermometer_(Fever)_(50838273611).jpg", ch: "Chapter 8, Newton's law of cooling" },
+    "f-bio": { src: "img/field-biology.jpg", w: 800, h: 533,
+      alt: "A scientist in a white lab coat looks through a stereo microscope in a laboratory.",
+      cap: "Biology: a researcher at the microscope.",
+      title: "Scientist looking through microscope", by: "National Cancer Institute (NIH)", lic: "Public domain (U.S. government work)",
+      url: C + "Scientist_looking_thorugh_microscope.jpg", ch: "Applications by field: Biology" },
+    "f-env": { src: "img/field-environment.jpg", w: 800, h: 533,
+      alt: "A U.S. Fish and Wildlife Service biologist kneels at the edge of a stream holding up a water sample tube.",
+      cap: "Environmental science: a fish biologist measures water temperature, pH and conductivity in a stream.",
+      title: "Water Quality Sampling", by: "U.S. Fish and Wildlife Service, Midwest Region", lic: "Public domain (U.S. government work)",
+      url: C + "Water_Quality_Sampling_(6303049184).jpg", ch: "Applications by field: Environmental Science" },
+    "f-opt": { src: "img/field-optometry.jpg", w: 800, h: 533,
+      alt: "An optometrist positions a phoropter, the large lens instrument used in eye exams, in front of a seated patient.",
+      cap: "Optometry: an eye exam with a phoropter.",
+      title: "Navy optometrist performs an eye exam in Nome, Alaska", by: "Maj. Guy Hayes, U.S. Department of Defense", lic: "Public domain (U.S. government work)",
+      url: C + "U.S._Navy_Lt._Cmdr._Patricia_Anderson,_an_optometrist_with_the_Naval_Reserve,_performs_an_eye_exam_at_the_Alaska_National_Guard_armory_in_Nome,_Alaska,_April_16,_2012_120416-F-ZH346-001.jpg", ch: "Applications by field: Optometry" },
+    "f-vet": { src: "img/field-veterinary.jpg", w: 800, h: 533,
+      alt: "A veterinarian with a stethoscope examines a small dog's ear with an otoscope while an assistant holds the dog.",
+      cap: "Veterinary medicine: checking a puppy's ears.",
+      title: "Army veterinarian examines a Maltese mix puppy", by: "Maj. Guy Hayes, U.S. Department of Defense", lic: "Public domain (U.S. government work)",
+      url: C + "U.S._Army_Capt._Brooke_Henderson,_left,_a_veterinarian_with_the_993rd_Medical_Detachment,_U.S._Army_Reserve,_examines_a_Maltese_mix_puppy_while_Sgt._Andrew_King,_with_the_949th_Medical_Detachment,_holds_the_dog_120418-F-ZH346-001.jpg", ch: "Applications by field: Veterinary" },
+    "f-dent": { src: "img/field-dental.jpg", w: 800, h: 533,
+      alt: "A dentist wearing a mask and gloves examines a reclining patient's teeth under a dental light while a second dentist in scrubs looks on.",
+      cap: "Dental: a dental exam during a Pacific Partnership medical mission.",
+      title: "Dental exam during Pacific Partnership 2013, Gizo, Solomon Islands", by: "MC3 Samantha J. Webb, U.S. Navy", lic: "Public domain (U.S. government work)",
+      url: C + "Canadian_Army_Capt._Withny_Dagrain,_center,_examines_a_patient_as_Dr._Leslie_Bunabo,_left,_a_dentist,_looks_on_during_Pacific_Partnership_2013_in_Gizo,_Solomon_Islands,_Aug._2,_2013_130802-N-SP369-229.jpg", ch: "Applications by field: Dental" },
+    "f-med": { src: "img/field-premed.jpg", w: 800, h: 522,
+      alt: "A doctor in a white coat listens to a hospital patient's back with a stethoscope while two other doctors holding clipboards look on.",
+      cap: "Pre-Med: a physician examines a patient with a stethoscope while residents watch.",
+      title: "Doctor examines patient with stethoscope", by: "National Cancer Institute (NIH)", lic: "Public domain (U.S. government work)",
+      url: C + "Doctor_examines_patient_with_stethoscope_(2).jpg", ch: "Applications by field: Pre-Med" },
+    "f-neuro": { src: "img/field-neuroscience.jpg", w: 384, h: 560,
+      alt: "Illustration of a pink pyramidal neuron on a black background, with a round cell body, a nucleus and branching dendrites.",
+      cap: "Neuroscience: a pyramidal neuron, the main signaling cell of the cerebral cortex.",
+      title: "Pyramidal Neuron (NIH BioArt 424)", by: "Ryan Kissinger, NIAID (NIH BioArt)", lic: "Public domain (U.S. government work)",
+      url: C + "Pyramidal_Neuron_(NIH_BioArt_424_-_633928).png", ch: "Applications by field: Neuroscience" }
   };
   BOOK.fig = function (k, cls) {
     const m = BOOK.images[k];
+    if (!m) return "";
     return `<figure class="photo${cls ? " " + cls : ""}"><img src="${m.src}" width="${m.w}" height="${m.h}" alt="${m.alt}" loading="lazy" decoding="async"><figcaption>${m.cap} <span class="credit">Photo: ${m.by}. ${m.lic}. <a href="#credits">Credits</a></span></figcaption></figure>`;
   };
 })();
