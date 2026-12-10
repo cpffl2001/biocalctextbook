@@ -113,6 +113,7 @@ You will see this exact equation again when we find inflection points in Chapter
   <div class="key"><h4>Natural log rules</h4>$$\ln(e^x)=x\qquad e^{\ln x}=x$$ $$\ln(ab)=\ln a+\ln b\qquad \ln\frac ab=\ln a-\ln b$$ $$\ln(a^t)=t\ln a$$</div>
 </div>
 <p>The log rule $\ln(a^t)=t\ln a$ is what lets us get $t$ out of an exponent. We use it to find doubling times, half-lives and when a population reaches a target.</p>
+${BOOK.fig("forest")}
 <details class="ex" open><summary><h4>Example 1.10: Doubling time</h4><span class="q">A forest grows by 4% per year: $A(t)=114(1.04)^t$. When does it double?</span></summary><div class="work">
 $$228=114(1.04)^t\;\Rightarrow\;2=1.04^t\;\Rightarrow\;\ln2=t\ln1.04\;\Rightarrow\;t=\frac{\ln2}{\ln1.04}\approx 17.67\text{ years}$$
 Notice the starting amount cancelled. Doubling time depends only on the growth rate.</div></details>

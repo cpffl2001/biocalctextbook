@@ -32,6 +32,7 @@ If $f$ is <b>increasing</b>: left = lower (under) estimate, right = upper (over)
 Velocity is increasing, so left is the lower estimate.
 $$\text{Lower}=2(20+30+38+44+48)=2(180)=360\text{ ft}\qquad\text{Upper}=2(30+38+44+48+50)=2(210)=420\text{ ft}$$
 The car went between 360 and 420 feet; the average, 390 ft, is a good single estimate.</div></details>
+${BOOK.fig("runners")}
 <details class="ex"><summary><h4>Example 5.4: Slowing down</h4><span class="q">Roger runs a marathon. His friend clocks his speed (mph) every 15 minutes until he stops at 1.5 hours.
 <div class="scroll"><table><tr><th>Time (min)</th><td>0</td><td>15</td><td>30</td><td>45</td><td>60</td><td>75</td><td>90</td></tr><tr><th>Speed (mph)</th><td>15</td><td>12</td><td>8</td><td>8</td><td>5</td><td>4</td><td>0</td></tr></table></div>Give upper and lower estimates for the distance.</span></summary><div class="work">
 Units first: speed is per <b>hour</b>, so $\Delta t=15$ min $=\frac{15}{60}$ hour. Speed is decreasing, so left is the upper estimate.

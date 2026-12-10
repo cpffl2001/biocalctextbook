@@ -15,3 +15,7 @@ Editing content: each chapter lives in its own file, js/ch1.js ... js/ch8.js.
   "anti" (antiderivative, +C optional) or "mc" (choices + index a).
 - Interactive graphs are placed with <div data-widget="name"></div> (see js/widgets.js).
 Math is rendered with KaTeX loaded from cdnjs; student progress is saved in their browser only.
+
+## Images
+
+Photos live in `img/` and are listed in `js/images.js` (alt text, caption, creator, license, source). All are public domain or CC0 from Wikimedia Commons; the in-book **Image credits** page (`#credits`) is generated from that list. To add one, drop a compressed JPEG in `img/`, add an entry to `js/images.js`, and put `${BOOK.fig("key")}` in a chapter.

@@ -231,3 +231,16 @@ footer .wrap{padding-block:24px}
 .fields{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .fbtn{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--pen);background:var(--card);color:var(--pen);font:600 15px Lexend,sans-serif;cursor:pointer}
 .fbtn[aria-pressed=true]{background:var(--pen);color:#fff}
+/* photos (public domain / CC0, see #credits) */
+figure.photo{margin:22px auto;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:0 2px 0 var(--line)}
+figure.photo img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;border-radius:6px;background:var(--soft)}
+figure.photo figcaption{font-size:15px;color:var(--ink);margin-top:8px;line-height:1.45}
+figure.photo .credit{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.tablewrap{overflow-x:auto}
+table.credits{width:100%;font-size:15px}
+table.credits td{vertical-align:top}
+table.credits img{border-radius:4px;display:block}
+footer a{color:inherit}
+table.credits th,table.credits td{text-align:left;white-space:normal;font-variant-numeric:normal}
+table.credits td:first-child{width:96px}
+table.credits td:nth-child(2){min-width:180px}

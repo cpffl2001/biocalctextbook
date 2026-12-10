@@ -62,6 +62,7 @@ Check the middle one: $\frac{d}{dt}4e^{2t}=8e^{2t}$. ✓</div></details>`,
 <p>One known point picks one curve out of the family. Plug the point in and solve for $C$.</p>
 <details class="ex" open><summary><h4>Example 6.6</h4><span class="q">$F'(x)=3x^2+2$ and $F(1)=10$. Find $F(x)$.</span></summary><div class="work">
 $F(x)=x^3+2x+C$. Then $F(1)=1+2+C=10\Rightarrow C=7$. So $F(x)=x^3+2x+7$.</div></details>
+${BOOK.fig("maunaloa")}
 <div class="bio">${CELL}<div><h4>Carbon dioxide in the atmosphere</h4>Let $C(t)$ be the CO₂ level (ppm), $t$ years since 2000, with $C(0)=370$. Two possible models for the rate:<br>
 <b>Model I:</b> $C'(t)=0.5+0.025t$. Then $C(t)=0.5t+0.0125t^2+K$, and $C(0)=370$ gives $K=370$. In 2050: $C(50)=25+31.25+370=426.25$ ppm.<br>
 <b>Model II:</b> $C'(t)=0.5e^{0.02t}$. Then $C(t)=25e^{0.02t}+K$; $370=25+K$ gives $K=345$. In 2050: $C(50)=25e+345\approx412.96$ ppm.</div></div>

@@ -44,6 +44,7 @@ Exact: $P(8)=50+10e^{1.6}\approx99.53$. Euler falls behind because the populatio
         html: R`
 <p>An object cools at a rate proportional to the <b>difference</b> between its temperature and the room's.</p>
 <div class="key"><h4>Newton's law of cooling</h4>$$\frac{dT}{dt}=k(T-T_{\text{room}})\qquad T(t)=T_{\text{room}}+Ce^{kt}$$</div>
+${BOOK.fig("thermometer")}
 <div class="bio">${CELL}<div><h4>Groupwork 13 and 14: Save Ms. Cindy!</h4>You find your calculus teacher collapsed in her (cold, 68 °F) office. Her temperature is 95 °F and falling. Below 86 °F she will be unconscious, at 77 °F cardiac arrest can occur, and most people cannot survive below 75 °F. Newton's law gives
 $$\frac{dT}{dt}=-0.06006(T-68),\qquad T(0)=95$$
 Euler with $\Delta t=1$ hour: $93.3784,\ 91.8542,\ 90.4215,\ 89.0748,\ 87.8091,\ 86.6194,\ 85.5011,\ 84.4500$ °F for hours 1 through 8.<br>

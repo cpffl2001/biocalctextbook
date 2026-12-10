@@ -95,6 +95,7 @@ $e^{-bt}$ is never zero, so $1-bt=0\Rightarrow t=\frac1b$. Before that $y'>0$, a
       {
         id: "logistic", t: "Logistic growth",
         html: R`
+${BOOK.fig("ecoli")}
 <p>Real populations cannot grow exponentially forever. Food and space run out, and growth levels off at a <b>carrying capacity</b>. That S-shaped curve is <b>logistic growth</b>.</p>
 <div class="key"><h4>Logistic model</h4>$$P(t)=\frac{L}{1+Ae^{-kt}}$$
 $L$ = carrying capacity (where $P$ levels off). $\;P(0)=\dfrac{L}{1+A}$.<br>

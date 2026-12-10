@@ -50,6 +50,7 @@ $$\int_4^9z^{-1/2}dz=2\sqrt z\Big|_4^9=6-4=2\qquad\int_{27}^{125}x^{1/3}dx=\frac
         html: R`
 <div class="bio">${CELL}<div><h4>Groupwork 8: Bacteria on raw chicken</h4>At room temperature, bacteria grow on raw chicken at $f(x)=12x^2+1$ thousand per hour, $x$ hours after it is left out. With samples every half hour, the left sum is 23 and the right sum is 47 thousand; their average is 35. Every 10 minutes, the average is about 34.11. The FTC gives the exact answer:
 $$\int_0^2(12x^2+1)\,dx=(4x^3+x)\Big|_0^2=34\text{ thousand bacteria}$$</div></div>
+${BOOK.fig("telomere")}
 <div class="bio">${CELL}<div><h4>Groupwork 10: Telomeres and aging</h4>Telomeres shorten at $R(t)=20e^{-0.3t}-\dfrac3{t^2}+\dfrac{t^2}{4}+5\sqrt t$ base pairs per year, with $t$ the decade of life. Right-endpoint sum, $n=6$ on $[1,7]$: about 130.95, or 1,310 base pairs after multiplying by 10 years per decade. Exact, with
 $$F(t)=-\frac{20}{0.3}e^{-0.3t}+\frac3t+\frac{t^3}{12}+\frac{10}{3}t^{3/2}$$
 $F(7)-F(1)\approx82.581-(-42.972)=125.553$, about 1,256 base pairs. The right sum overestimates because $R$ is increasing on $[1,7]$.</div></div>`,

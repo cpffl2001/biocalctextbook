@@ -49,6 +49,7 @@ $f'(0.1)=-32(0.1)+20=$ <span class="ans">16.8 ft/sec</span>, the same answer as 
 <div class="key"><h4>Want = Know + Rate of what you know × Gap</h4>$$f(t)\approx f(a)+f'(a)(t-a)$$</div>
 <details class="ex" open><summary><h4>Example 3.2</h4><span class="q">At $0.4$ seconds a ball is $12.44$ ft high and rising at $7.2$ ft/sec. Predict its height at $0.5$ seconds.</span></summary><div class="work">
 $$f(0.5)\approx f(0.4)+f'(0.4)(0.5-0.4)=12.44+7.2(0.1)=13.16\text{ ft}$$</div></details>
+${BOOK.fig("salmon")}
 <div class="bio">${CELL}<div><h4>Groupwork 4: What should a fish eat?</h4>The recommended daily percent of plant matter in a fish's diet is $P(w)=0.000235w^2-0.054w+7.1$, where $w$ is the weight in grams. $P(200)=5.7\%$ and $P'(w)=0.00047w-0.054$, so $P'(200)=0.04$: a 200 g fish needs 5.7% plant matter, and that rises 0.04 percentage points per extra gram. Predict: $P(250)\approx5.7+0.04(50)=7.7\%$. The actual model gives $8.287\%$. The farther the gap, the worse the prediction, and for very large or very small fish the model itself stops making sense (no negative percent).</div></div>
 <div data-widget="tla"></div>`,
         probs: [

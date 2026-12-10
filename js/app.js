@@ -150,6 +150,12 @@
     const h = app.querySelector("h1");
     if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
   }
+  function credits() {
+    navChips("credits");
+    document.title = "Image credits · MAT 1193";
+    const rows = Object.values(BOOK.images).map((m) => `<tr><td><img src="${m.src}" alt="" width="96" loading="lazy"></td><td><b>${m.title}</b><br>Used in: ${m.ch}</td><td>${m.by}</td><td>${m.lic}</td><td><a href="${m.url}" rel="noopener">Wikimedia Commons page<span class="sr"> for ${m.title}</span></a></td></tr>`).join("");
+    app.innerHTML = `<header class="chead"><div class="cheadin"><div class="lead">Reference</div><h1>Image credits</h1><p>Every photo in this book is in the public domain or dedicated to it under CC0, so it may be reused freely. Each was downloaded from Wikimedia Commons and resized for the web.</p></div></header><main class="book"><div class="tablewrap"><table class="credits"><caption class="sr">Photo credits</caption><thead><tr><th scope="col"><span class="sr">Thumbnail</span></th><th scope="col">Image and where it appears</th><th scope="col">Creator</th><th scope="col">License</th><th scope="col">Source</th></tr></thead><tbody>${rows}</tbody></table></div><p>Works by U.S. federal employees (USFWS, NIAID, NOAA, U.S. Marine Corps) are in the public domain in the United States. Crediting them is a courtesy, not a requirement.</p></main>`;
+  }
   let firstRoute = true;
   function route() {
     const h = location.hash.slice(1);
@@ -157,6 +163,7 @@
     if (h === "app") { app.focus(); return; }
     if (c) chapter(c);
     else if (h === "formulas") formulas();
+    else if (h === "credits") credits();
     else home();
     focusTop(firstRoute);
     firstRoute = false;

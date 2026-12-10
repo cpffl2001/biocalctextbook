@@ -9,6 +9,7 @@
       {
         id: "arc", t: "Average rate of change",
         html: R`
+${BOOK.fig("glucose")}
 <p>The <b>average rate of change</b> (ARC) of $f$ between $t_0$ and $t_1$ is the slope of the line through the two points on the graph. That line is called a <b>secant line</b>.</p>
 <div class="key"><h4>Average rate of change = slope of the secant line</h4>
 $$\text{ARC}=\frac{\Delta y}{\Delta t}=\frac{f(t_1)-f(t_0)}{t_1-t_0}$$
