@@ -72,7 +72,7 @@
         <h3>Accessibility</h3>
         <p class="inputhelp">Math is readable by screen readers. Every graph works with the keyboard (Tab to a slider, then use the arrow keys) and writes its results out as text below it. Answer feedback is announced. The pages follow your system's dark mode and reduced-motion settings and work when zoomed to 200%.</p>
         <h3>What this course covers</h3>
-        <p class="inputhelp">Algebra, rates of change, derivatives and their uses, accumulation, antiderivatives, definite integrals and differential equations, all with biology applications. This course does not use trigonometry, integration by substitution or integration by parts.</p>
+        <p class="inputhelp">Algebra, rates of change, derivatives and their uses, accumulation, antiderivatives, definite integrals and differential equations, all with biology applications.</p>
       </aside></div></div>`;
     drawHeroArt(app.querySelector(".art svg"));
     window.scrollTo(0, 0);
@@ -113,7 +113,7 @@
   function formulas() {
     navChips("formulas");
     document.title = "Formula sheet · MAT 1193";
-    app.innerHTML = `<header class="chead"><div class="cheadin"><div class="lead">Reference</div><h1>Formula sheet</h1><p>Every rule from the eight chapters on one page. No trig, no substitution, no integration by parts.</p></div></header><main class="book">${BOOK.formulas}</main>`;
+    app.innerHTML = `<header class="chead"><div class="cheadin"><div class="lead">Reference</div><h1>Formula sheet</h1><p>Every rule from the eight chapters on one page.</p></div></header><main class="book">${BOOK.formulas}</main>`;
     BOOK.tex(app);
     window.scrollTo(0, 0);
   }
