@@ -228,3 +228,6 @@ footer .wrap{padding-block:24px}
 @media(prefers-reduced-motion:no-preference){.prob.done .pn{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.25)}}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:5px 6px}.widget{padding:12px}}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--pen);text-decoration:underline;cursor:pointer}
+.fields{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.fbtn{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--pen);background:var(--card);color:var(--pen);font:600 15px Lexend,sans-serif;cursor:pointer}
+.fbtn[aria-pressed=true]{background:var(--pen);color:#fff}

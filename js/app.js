@@ -5,7 +5,7 @@
   const chips = document.getElementById("chips");
   const CH = () => BOOK.chapters.slice().sort((a, b) => a.n - b.n);
 
-  const probCount = (c) => c.sections.reduce((s, x) => s + (x.probs ? x.probs.length : 0), 0);
+  const probCount = (c) => c.sections.reduce((s, x) => s + (x.probs ? x.probs.length : 0), 0) + (BOOK.fields && BOOK.fields[c.id] ? Object.values(BOOK.fields[c.id]).reduce((s, l) => s + l.length, 0) : 0);
   const solvedIn = (c) => { const s = BOOK.store.get("solved", {}); return Object.keys(s).filter((k) => k.startsWith(c.id + "-")).length; };
 
   function navChips(cur) {
@@ -83,9 +83,12 @@
     document.title = `Ch ${c.n} ${c.short} · MAT 1193`;
     const list = CH(), i = list.indexOf(c), prev = list[i - 1], next = list[i + 1];
     app.innerHTML = `<header class="chead"><div class="cheadin"><div class="lead">Chapter ${c.n}</div><h1>${c.title}</h1><p>${c.intro}</p><div class="src">Built from ${c.src}</div>
-      <nav class="secnav" aria-label="Sections">${c.sections.map((s, k) => `<button data-go="s-${s.id}">${c.n}.${k + 1} ${s.t}</button>`).join("")}</nav></div></header>
+      <nav class="secnav" aria-label="Sections">${c.sections.map((s, k) => `<button data-go="s-${s.id}">${c.n}.${k + 1} ${s.t}</button>`).join("")}${BOOK.fields && BOOK.fields[c.id] ? `<button data-go="s-fields">Applications by field</button>` : ""}</nav></div></header>
       <main class="book">${c.sections.map((s, k) => `<section class="sec" id="s-${s.id}"><h2><span class="sn">${c.n}.${k + 1}</span>${s.t}</h2>${s.html}
         ${s.probs && s.probs.length ? `<div class="practice"><h3>Practice ${c.n}.${k + 1}</h3><div class="plist" data-sec="${s.id}"></div></div>` : ""}</section>`).join("")}
+      ${BOOK.fields && BOOK.fields[c.id] ? `<section class="sec" id="s-fields"><h2>Applications by field</h2><p>Pick your field to practice this chapter's ideas on problems from your area. You can switch fields at any time.</p>
+        <div class="fields" role="group" aria-label="Choose a field">${BOOK.fieldNames.map(([k, l]) => `<button class="fbtn" data-field="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
+        <div class="practice"><div class="plist" id="fieldprobs" aria-live="polite"></div></div></section>` : ""}
       <nav class="pager">${prev ? `<a href="#${prev.id}"><small>Previous</small>Chapter ${prev.n}: ${prev.title}</a>` : `<a href="#home"><small>Back to</small>All chapters</a>`}
       ${next ? `<a class="nx" href="#${next.id}"><small>Next</small>Chapter ${next.n}: ${next.title}</a>` : `<a class="nx" href="#formulas"><small>Next</small>Formula sheet</a>`}</nav></main>`;
     BOOK.tex(app.querySelector(".chead"));
@@ -101,6 +104,16 @@
       const host = app.querySelector(`.plist[data-sec="${s.id}"]`);
       if (host) BOOK.renderProblems(host, c.id, s.id, s.probs);
     });
+    const fhost = app.querySelector("#fieldprobs");
+    if (fhost) {
+      const pick = (k) => {
+        BOOK.store.set("field", k);
+        app.querySelectorAll(".fbtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.field === k)));
+        BOOK.renderProblems(fhost, c.id, "f-" + k, BOOK.fields[c.id][k]);
+      };
+      app.querySelectorAll(".fbtn").forEach((b) => b.addEventListener("click", () => pick(b.dataset.field)));
+      pick(BOOK.store.get("field", "bio"));
+    }
     app.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { const t = document.getElementById(b.dataset.go); t.scrollIntoView({ behavior: reduce() ? "auto" : "smooth" }); const h2 = t.querySelector("h2"); h2.setAttribute("tabindex", "-1"); h2.focus({ preventScroll: true }); }));
     app.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
       const t = document.getElementById(b.dataset.copy).textContent;
