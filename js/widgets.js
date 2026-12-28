@@ -428,4 +428,74 @@
     }
     bindAll(host, upd); host.querySelector("#" + fs).dispatchEvent(new Event("input"));
   };
+
+  /* 12. S-I-R epidemic model */
+  W.sir = function (host) {
+    const vw = U("v"), ap = U("a"), bp = U("b"), vp = U("vac"), dp = U("d");
+    const s = shell(host, "Run an epidemic in a school of 763 students",
+      select(vw, "Graph", ["$S$, $I$ and $R$ over time", "$I$ against $S$"]) + slider(ap, "Spread $a$", 0.0005, 0.005, 0.0001, 0.0026) + slider(bp, "Recovery $b$", 0.1, 1, 0.05, 0.5) +
+      slider(vp, "Vaccinated before it starts", 0, 740, 10, +host.dataset.vac || 0) + slider(dp, "Days shown", 7, 60, 1, 14));
+    const N = 763, h = 0.02, END = 400;
+    let run = null;
+    /* midpoint steps of 0.02 day, run until fewer than 0.01 people are infected */
+    function sim(a, b, V) {
+      let S = N - 1 - V, I = 1, t = 0, pk = [0, I, S];
+      const pts = [[0, S, I]];
+      while (t < END && (I > 0.01 || t < 60)) {
+        const Sm = S - (h / 2) * a * S * I, Im = I + (h / 2) * (a * S * I - b * I);
+        S -= h * a * Sm * Im; I += h * (a * Sm * Im - b * Im); t += h;
+        pts.push([t, S, I]);
+        if (I > pk[1]) pk = [t, I, S];
+      }
+      return { a, b, V, pts, pk, S0: N - 1 - V, th: b / a, left: S, ended: I <= 0.01 };
+    }
+    let none = null; /* the same disease with nobody vaccinated */
+    function solve() {
+      const a = val(host, ap), b = val(host, bp), V = val(host, vp);
+      run = sim(a, b, V);
+      none = V ? sim(a, b, 0) : run;
+    }
+    const at = (t) => run.pts[Math.min(run.pts.length - 1, Math.round(t / h))];
+    const base = () => run.a === 0.0026 && run.b === 0.5 && run.V === 0;
+    const st = BOOK.plot(s.fig, () => (val(host, vw) === 0 ? { x: [0, val(host, dp)], y: [0, 900], xl: "t (days)", yl: "students" } : { x: [0, 800], y: [0, Math.max(none.pk[1] * 1.25, 10)], xl: "S (susceptible)", yl: "I (infected)" }), (P) => {
+      const { pk, th, S0 } = run;
+      if (val(host, vw) === 0) {
+        const d = val(host, dp), spot = (f, k) => [d * k, f(d * k)];
+        const fS = (t) => at(t)[1], fI = (t) => at(t)[2], fR = (t) => N - at(t)[1] - at(t)[2];
+        let g = P.curve(fS, 0, d, "c1 thick") + P.curve(fR, 0, d, "c4 thick") + P.curve(fI, 0, d, "c2 thick");
+        if (base()) for (const [x, y] of BOOK.sirData) if (x <= d) g += P.dot(x, y, "pt hollow", 4);
+        const [xs, ys] = spot(fS, 0.04), [xr, yr] = spot(fR, 0.96);
+        g += P.text(xs, ys, "S", "lb big", 0, ys > 700 ? 24 : -10) + P.text(xr, yr, "R", "lb big", 0, yr > 700 ? 24 : -10, "end");
+        if (pk[0] <= d && pk[0] > 0) g += P.seg(pk[0], 0, pk[0], pk[1], "guide") + P.dot(pk[0], pk[1], "pt big pink") + P.text(pk[0], pk[1], `I peaks: ${fmt(pk[1], 0)}`, "lb", pk[0] > d * 0.7 ? -10 : 10, -10, pk[0] > d * 0.7 ? "end" : "start");
+        return g;
+      }
+      const path = (r, cls) => {
+        let d = "";
+        r.pts.forEach((p, i) => { if (i % 5 === 0 || i === r.pts.length - 1) d += (d ? "L" : "M") + P.sx(p[1]).toFixed(1) + " " + P.sy(p[2]).toFixed(1); });
+        return `<path class="${cls}" fill="none" d="${d}"/>`;
+      };
+      let g = "";
+      if (th <= 800) g += P.vline(th, "guide") + P.text(th, P.o.y[1], `threshold S = b/a = ${fmt(th, 1)}`, "lb", th > 400 ? -6 : 6, 34, th > 400 ? "end" : "start");
+      if (run.V) {
+        const x0 = P.sx(none.S0), x1 = P.sx(S0), y = P.sy(1) - 14;
+        g += path(none, "c2 faint") + P.dot(none.S0, 1, "pt hollow", 5);
+        if (x0 - x1 > 14) g += `<path class="c1" fill="none" d="M${x0} ${y}H${x1 + 2}m8 -5l-8 5l8 5"/>` + P.text((S0 + none.S0) / 2, 1, x0 - x1 > 90 ? `${run.V} vaccinated` : "", "lb", 0, -22, "middle");
+      }
+      g += path(run, "c2 thick") + P.dot(S0, 1, "pt big") + (run.V ? "" : P.text(S0, 1, "start", "lb", 0, -28, "end"));
+      if (pk[0] > 0) g += P.dot(pk[2], pk[1], "pt big pink") + P.text(pk[2], pk[1], `peak: ${fmt(pk[1], 0)}`, "lb", 0, -12, "middle");
+      return g;
+    });
+    function upd() {
+      solve();
+      const { a, b, V, pk, th, S0, left, ended } = run, d = val(host, dp);
+      show(host, ap, a.toFixed(4)); show(host, bp, b.toFixed(2)); show(host, vp, V); show(host, dp, d);
+      const cmp = S0 > th ? `$S$ starts at ${S0}, <b>above</b> the threshold, so the disease spreads.` : `$S$ starts at ${S0}, <b>at or below</b> the threshold, so there is no epidemic: $I$ only falls.`;
+      s.out.innerHTML = `<div>Threshold: $\\tfrac ba=\\tfrac{${b.toFixed(2)}}{${a.toFixed(4)}}\\approx$ <mark>${fmt(th, 1)}</mark>. ${cmp}</div>
+        <div>${S0 > th ? `Peak: <mark class="pink">${fmt(pk[1], 0)} sick</mark> on day ${fmt(pk[0], 1)}${pk[0] > d ? " (past the edge of the graph; show more days)" : ""}, when $S\\approx ${fmt(pk[2], 0)}$. ` : ""}${ended ? `By the end, about ${fmt(S0 - left, 0)} of the ${S0} susceptible students catch it and ${fmt(left, 0)} never do.` : ""}</div>
+        <span class="muted">${val(host, vw) === 0 ? "Blue: susceptible S. Pink: infected I. Green dashed: removed R (recovered or vaccinated)." + (base() ? " Open circles: boys in bed at the real school in 1978." : "") : "Read from right to left: S only goes down as time passes." + (V ? " Vaccination moves the starting point left. Faint curve: the same disease with no vaccine." : "")}</span>`;
+      BOOK.tex(s.out); st.draw();
+    }
+    if (host.dataset.view) host.querySelector("#" + vw).value = host.dataset.view;
+    bindAll(host, upd); upd();
+  };
 })();

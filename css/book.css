@@ -170,8 +170,10 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:ro
 .c1{stroke:var(--pen);stroke-width:2}
 .c2{stroke:var(--pink);stroke-width:2}
 .c3{stroke:var(--muted);stroke-width:1;opacity:.35}
+.faint{opacity:.35;stroke-dasharray:3 4}
+.c4{stroke:var(--good);stroke-width:2;stroke-dasharray:9 5}
 .thick{stroke-width:3.2}
-.ghost{stroke-width:7;opacity:.18}
+path.ghost{stroke-width:7;opacity:.18}
 .tg{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:7 5}
 .sc{stroke:var(--pink);stroke-width:2.2}
 .sg{stroke:var(--ink)}
@@ -201,7 +203,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:ro
 .pn{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:600 14px Lexend,sans-serif;color:var(--pen)}
 .prob.done .pn{background:var(--good);color:#fff}
 .prob .row{display:flex;gap:8px;align-items:center;margin:10px 0 0 40px}
-.prob .unit{color:var(--muted);white-space:nowrap}
+.prob .unit{flex:none;color:var(--muted);white-space:nowrap}
 .mc{display:grid;gap:6px;margin:10px 0 0 40px}
 .opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:44px}
 .opt input{margin-top:5px;accent-color:var(--pen)}
