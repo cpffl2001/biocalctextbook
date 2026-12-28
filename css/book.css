@@ -3,7 +3,7 @@
    PICTURE a growth curve on graph paper with its tangent and area rectangles (derivative meets integral)
    COLOUR white grid paper, ink #16202c, pen blue #1f47d6 dominant, highlighter #ffe95c, answer pink #d81b72
    TYPE   Lexend for headings, Source Sans 3 for reading, Kalam for margin notes
-   LAYOUT blue title band + picture on top; one reading column (max 820px) with full-width figures; stacks on phones */
+   LAYOUT blue title band + picture on top; one reading column (max 960px) with full-width figures; stacks on phones */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d1320);
 --grid:light-dark(#e6ebf7,#182238);
@@ -102,7 +102,7 @@ mark.pink{background:var(--pinkbg);color:var(--pink);outline:2px solid var(--pin
 .secnav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 0;scrollbar-width:thin}
 .secnav button{flex:none;min-height:40px;padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:15px "Source Sans 3",sans-serif;cursor:pointer;white-space:nowrap}
 .secnav button:hover{background:rgba(255,255,255,.14)}
-.book{max-width:860px;margin:0 auto;padding:12px max(4vw,16px) 64px}
+.book{max-width:calc(960px + 2*max(4vw,16px));margin:0 auto;padding:12px max(4vw,16px) 64px}
 .sec{padding-top:36px;border-bottom:1px solid var(--line);padding-bottom:28px}
 .sec:last-of-type{border-bottom:0}
 .sec>h2 .sn{color:var(--pink);margin-right:8px}
