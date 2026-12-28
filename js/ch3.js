@@ -4,7 +4,6 @@
     n: 3, id: "ch3", short: "Derivatives", title: "Derivatives",
     topics: "The derivative function, notation and units, graphs of f and f', tangent line approximation, shortcut rules, product, quotient and chain rules",
     intro: "The derivative is a function that gives the slope, the instantaneous rate of change, at every input. This chapter builds it from the limit, then gives you the shortcut rules that make it fast.",
-    src: "Lecture Notes 3 and 4, Groupwork 4, and Homework 3, 4 and 5.",
     sections: [
       {
         id: "function", t: "The derivative function",

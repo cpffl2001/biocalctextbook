@@ -4,7 +4,6 @@
     n: 1, id: "ch1", short: "Algebra review", title: "Algebra Review",
     topics: "Lines and slope, functions as models, exponent rules, factoring, exponentials and logarithms",
     intro: "Calculus is built on algebra. Most mistakes in this course are algebra mistakes, so this chapter tunes up the tools you will use every week: slope, functions, exponents, factoring and logarithms.",
-    src: "Lecture Notes 1 (Review parts 1 and 2) and Homework 2.",
     sections: [
       {
         id: "lines", t: "Lines and slope",

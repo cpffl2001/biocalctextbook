@@ -4,7 +4,6 @@
     n: 2, id: "ch2", short: "ARC vs IRC", title: "Average vs. Instantaneous Rate of Change",
     topics: "Secant lines, rates from data tables, the limit idea, the difference quotient, estimating the derivative",
     intro: "How fast is something changing? Over an interval we can answer with a slope (the average rate of change). At one instant we need a new idea, the limit, and that idea is the derivative.",
-    src: "Lecture Notes 1 (secant lines), Lecture Notes 2 (ARC vs. IRC), Groupwork 2 and Homework 2.",
     sections: [
       {
         id: "arc", t: "Average rate of change",

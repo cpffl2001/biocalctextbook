@@ -4,7 +4,6 @@
     n: 7, id: "ch7", short: "Integration", title: "Integration and Applications",
     topics: "The definite integral, the Fundamental Theorem of Calculus, units, net change, mass from density, Riemann sums vs. exact answers",
     intro: "The Fundamental Theorem of Calculus connects the two halves of the course. The exact area under a rate curve, the total change, comes straight from an antiderivative.",
-    src: "Lecture Notes 9 (FTC Part 1), Groupwork 8 and 10, and Homework 9 and 10.",
     sections: [
       {
         id: "definite", t: "The definite integral",
