@@ -47,5 +47,6 @@
 <div class="key"><h4>Euler's method</h4>$y_{\text{new}}=y_{\text{old}}+\left.\frac{dy}{dt}\right|_{\text{old}}\Delta t$</div>
 <div class="key"><h4>Growth and decay</h4>$\frac{dQ}{dt}=kQ\Rightarrow Q=Ce^{kt}$<br>Half-life $T$: $k=\dfrac{\ln0.5}{T}$</div>
 <div class="key"><h4>Rate in and rate out</h4>$\frac{dy}{dt}=k(y-A)\Rightarrow y=A+Ce^{kt}$<br>Equilibrium: set $\frac{dy}{dt}=0$.</div>
-<div class="key"><h4>Newton's law of cooling</h4>$\frac{dT}{dt}=k(T-T_{\text{room}})$<br>$T=T_{\text{room}}+Ce^{kt}$</div></div></section>`;
+<div class="key"><h4>Newton's law of cooling</h4>$\frac{dT}{dt}=k(T-T_{\text{room}})$<br>$T=T_{\text{room}}+Ce^{kt}$</div>
+<div class="key"><h4>S-I-R disease model</h4>$\frac{dS}{dt}=-aSI$, $\;\frac{dI}{dt}=aSI-bI$, $\;\frac{dR}{dt}=bI$<br>Peak (threshold) at $S=\frac ba$. To prevent an epidemic, vaccinate until $S_0\le\frac ba$.</div></div></section>`;
 })();

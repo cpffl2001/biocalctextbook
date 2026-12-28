@@ -144,7 +144,8 @@
     riemann: "Rectangles under a rate curve for a left or right sum. The rectangle width, left sum, right sum and exact area are written out below.",
     family: "Several vertical shifts of one antiderivative with the chosen one highlighted. The formula is written out below.",
     ftc: "Graph of the integrand with the area from a to b shaded. The antiderivative and the value of the integral are written out below.",
-    euler: "Euler's method points and the exact solution curve. The final estimate, exact value and a full step table are written out below."
+    euler: "Euler's method points and the exact solution curve. The final estimate, exact value and a full step table are written out below.",
+    sir: "S-I-R epidemic curves for a school of 763 students: susceptible falls, infected rises to a peak and then falls, removed rises. A second view plots infected against susceptible. The threshold, peak and final totals are written out below."
   };
   const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function focusTop(first) {

@@ -1,4 +1,4 @@
-/* Applications by field: two problems per field for every chapter.
+/* Applications by field: two problems per field for every chapter, plus two S-I-R problems per field in chapter 8.
    Models are simplified teaching models with made-up but realistic numbers. */
 (function () {
   const R = String.raw, E = Math.exp, ln = Math.log;
@@ -223,31 +223,45 @@
     ch8: {
       bio: [
         n(R`$\frac{dP}{dt}=0.08P$ with $P(0)=200$. Find $P(10)$.`, 200 * E(0.8), R`$P=200e^{0.08t}$, $P(10)=200e^{0.8}\approx445.1$`, "", 0.5),
-        n(R`What is the doubling time?`, ln(2) / 0.08, R`$2=e^{0.08t}\Rightarrow t=\dfrac{\ln2}{0.08}\approx8.66$`, "")
+        n(R`What is the doubling time?`, ln(2) / 0.08, R`$2=e^{0.08t}\Rightarrow t=\dfrac{\ln2}{0.08}\approx8.66$`, ""),
+        n(R`Sylvatic plague spreads through a town of 400 susceptible prairie dogs with $a=0.002$ and $b=0.3$ ($t$ in days). When $S=400$ and $I=5$, find $\frac{dI}{dt}$.`, 0.002 * 400 * 5 - 0.3 * 5, R`$\frac{dI}{dt}=aSI-bI=0.002(400)(5)-0.3(5)=4-1.5=2.5$ per day, so the outbreak is growing.`, "per day"),
+        n(R`Biologists can hide a plague vaccine in bait. How many of the 400 prairie dogs must be vaccinated to prevent an epidemic?`, 250, R`Threshold: $\dfrac ba=\dfrac{0.3}{0.002}=150$. We need $S_0\le150$, so $400-150=250$.`, "animals")
       ],
       env: [
         n(R`A lake pollutant decays by $\frac{dC}{dt}=-0.15C$, $t$ in years. Find its half-life.`, ln(2) / 0.15, R`$t=\dfrac{\ln0.5}{-0.15}\approx4.62$ years`, "years"),
-        n(R`Pollutant enters at 6 tons/yr and is removed at $0.2Q$: $\frac{dQ}{dt}=6-0.2Q$. Find the equilibrium.`, 30, R`$0=6-0.2Q\Rightarrow Q=30$ tons`, "tons")
+        n(R`Pollutant enters at 6 tons/yr and is removed at $0.2Q$: $\frac{dQ}{dt}=6-0.2Q$. Find the equilibrium.`, 30, R`$0=6-0.2Q\Rightarrow Q=30$ tons`, "tons"),
+        n(R`Rabies spreads among 600 susceptible raccoons with $a=0.0004$ and $b=0.1$ ($t$ in days; "removed" raccoons have died). What is $S$ when the number of infected raccoons peaks?`, 250, R`The peak is where $\frac{dI}{dt}=I(aS-b)=0$: $S=\dfrac ba=\dfrac{0.1}{0.0004}=250$`, "raccoons"),
+        n(R`Wildlife agencies drop vaccine baits from planes. How many of the 600 raccoons must be vaccinated so that $S_0$ is at the threshold?`, 350, R`$S_0\le250$, so vaccinate $600-250=350$ raccoons. The starting point moves left from $S=600$ to $S=250$.`, "raccoons")
       ],
       opt: [
         n(R`Eye-drop medicine has a half-life of 2 hours. What percent remains after 5 hours?`, 100 * 0.5 ** 2.5, R`$k=\dfrac{\ln0.5}{2}$; $e^{5k}=0.5^{2.5}\approx0.1768$, so about 17.68%`, "%"),
-        n(R`$\frac{dC}{dt}=-0.35C$, $C(0)=10$. Use Euler with $\Delta t=1$ to estimate $C(2)$.`, 10 * 0.65 ** 2, R`$C(1)=10-3.5=6.5$; $C(2)=6.5-0.35(6.5)=4.225$`, "")
+        n(R`$\frac{dC}{dt}=-0.35C$, $C(0)=10$. Use Euler with $\Delta t=1$ to estimate $C(2)$.`, 10 * 0.65 ** 2, R`$C(1)=10-3.5=6.5$; $C(2)=6.5-0.35(6.5)=4.225$`, ""),
+        n(R`Viral pink eye spreads in a dorm with $a=0.002$ and $b=0.1$ ($t$ in days). Today $S=200$ and $I=4$. Use Euler with $\Delta t=1$ to estimate $I$ tomorrow.`, 5.2, R`$\frac{dI}{dt}=0.002(200)(4)-0.1(4)=1.6-0.4=1.2$; $I\approx4+1.2(1)=5.2$`, "people"),
+        n(R`Measles can scar the cornea. In a school of 900 susceptible students, $a=0.002$ and $b=0.125$. At least how many students must be vaccinated to prevent an epidemic?`, 838, R`$\dfrac ba=\dfrac{0.125}{0.002}=62.5$ and $900-62.5=837.5$. Round up: $838$ students, about 93%. Measles is very contagious, so it takes a lot of vaccine.`, "students", 0.4)
       ],
       vet: [
         n(R`A horse on an IV drip: $\frac{dQ}{dt}=20-0.1Q$ mg/hr. Find the equilibrium.`, 200, R`$0=20-0.1Q\Rightarrow Q=200$ mg`, "mg"),
-        n(R`With $Q(0)=0$ the solution is $Q=200(1-e^{-0.1t})$. Find $Q(5)$.`, 200 * (1 - E(-0.5)), R`$200(1-e^{-0.5})\approx78.69$ mg`, "mg")
+        n(R`With $Q(0)=0$ the solution is $Q=200(1-e^{-0.1t})$. Find $Q(5)$.`, 200 * (1 - E(-0.5)), R`$200(1-e^{-0.5})\approx78.69$ mg`, "mg"),
+        n(R`Canine flu enters a shelter with 120 susceptible dogs. Here $a=0.005$ and $b=0.2$ ($t$ in days). When $S=120$ and $I=2$, find $\frac{dI}{dt}$.`, 0.8, R`$0.005(120)(2)-0.2(2)=1.2-0.4=0.8$ dogs per day, so the flu is spreading.`, "dogs per day"),
+        n(R`How many of the 120 dogs should be vaccinated to prevent an epidemic?`, 80, R`Threshold: $\dfrac ba=\dfrac{0.2}{0.005}=40$ dogs. $120-40=80$ dogs.`, "dogs")
       ],
       dent: [
         n(R`Fluoride from a varnish obeys $\frac{dF}{dt}=-0.25F$ with $F(0)=40$. Find $F(4)$.`, 40 * E(-1), R`$F=40e^{-0.25t}$, $F(4)=40e^{-1}\approx14.72$`, ""),
-        n(R`Use Euler with $\Delta t=1$ to estimate $F(2)$.`, 22.5, R`$F(1)=40-10=30$; $F(2)=30-7.5=22.5$`, "")
+        n(R`Use Euler with $\Delta t=1$ to estimate $F(2)$.`, 22.5, R`$F(1)=40-10=30$; $F(2)=30-7.5=22.5$`, ""),
+        n(R`Mumps swells the salivary glands, so dentists may notice it early. On a campus, $a=0.0004$ and $b=0.1$ ($t$ in days). Find the threshold value of $S$.`, 250, R`$\dfrac ba=\dfrac{0.1}{0.0004}=250$ students`, "students"),
+        n(R`The campus has 2,000 students. If everyone starts out susceptible, what percent must be vaccinated to prevent a mumps epidemic?`, 87.5, R`$2000-250=1750$ students, and $\dfrac{1750}{2000}=87.5\%$`, "%")
       ],
       med: [
         n(R`A feverish patient cools by $\frac{dT}{dt}=-0.2(T-98.6)$ from $T(0)=103$ °F. Find $T(3)$.`, 98.6 + 4.4 * E(-0.6), R`$T=98.6+4.4e^{-0.2t}$, $T(3)\approx101.01$ °F`, "°F"),
-        n(R`A drug's half-life is 8 hours. How long until 10% remains?`, ln(0.1) / (ln(0.5) / 8), R`$k=\dfrac{\ln0.5}{8}$, $t=\dfrac{\ln0.1}{k}\approx26.58$ hours`, "hours")
+        n(R`A drug's half-life is 8 hours. How long until 10% remains?`, ln(0.1) / (ln(0.5) / 8), R`$k=\dfrac{\ln0.5}{8}$, $t=\dfrac{\ln0.1}{k}\approx26.58$ hours`, "hours"),
+        n(R`Flu spreads among hospital staff with $a=0.0005$ and $b=0.25$ ($t$ in days). There are 800 susceptible staff and 10 infected. Use Euler with $\Delta t=1$ to estimate $I$ after 1 day.`, 11.5, R`$\frac{dI}{dt}=0.0005(800)(10)-0.25(10)=4-2.5=1.5$; $I\approx10+1.5(1)=11.5$`, "people"),
+        n(R`How many of the 800 susceptible staff need a flu shot to bring $S_0$ down to the threshold?`, 300, R`$\dfrac ba=\dfrac{0.25}{0.0005}=500$, so $800-500=300$ flu shots.`, "people")
       ],
       neuro: [
         n(R`A membrane relaxes by $\frac{dV}{dt}=-0.5(V+70)$ from $V(0)=-50$ mV. Find $V(2)$.`, -70 + 20 * E(-1), R`$V=-70+20e^{-0.5t}$, $V(2)=-70+20e^{-1}\approx-62.64$ mV`, "mV"),
-        n(R`What is the resting (equilibrium) potential?`, -70, R`$0=-0.5(V+70)\Rightarrow V=-70$ mV`, "mV")
+        n(R`What is the resting (equilibrium) potential?`, -70, R`$0=-0.5(V+70)\Rightarrow V=-70$ mV`, "mV"),
+        n(R`Polio can destroy motor neurons. In a town, $a=0.0001$ and $b=0.05$ ($t$ in days). About how many days is a person infectious, on average?`, 20, R`$\dfrac1b=\dfrac1{0.05}=20$ days`, "days"),
+        n(R`The town has 3,000 susceptible people. How many must be vaccinated to prevent a polio epidemic?`, 2500, R`Threshold: $\dfrac ba=\dfrac{0.05}{0.0001}=500$. $3000-500=2500$ people, about 83%.`, "people")
       ]
     }
   };
