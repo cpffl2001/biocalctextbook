@@ -48,5 +48,6 @@
 <div class="key"><h4>Growth and decay</h4>$\frac{dQ}{dt}=kQ\Rightarrow Q=Ce^{kt}$<br>Half-life $T$: $k=\dfrac{\ln0.5}{T}$</div>
 <div class="key"><h4>Rate in and rate out</h4>$\frac{dy}{dt}=k(y-A)\Rightarrow y=A+Ce^{kt}$<br>Equilibrium: set $\frac{dy}{dt}=0$.</div>
 <div class="key"><h4>Newton's law of cooling</h4>$\frac{dT}{dt}=k(T-T_{\text{room}})$<br>$T=T_{\text{room}}+Ce^{kt}$</div>
-<div class="key"><h4>S-I-R disease model</h4>$\frac{dS}{dt}=-aSI$, $\;\frac{dI}{dt}=aSI-bI$, $\;\frac{dR}{dt}=bI$<br>Peak (threshold) at $S=\frac ba$. To prevent an epidemic, vaccinate until $S_0\le\frac ba$.</div></div></section>`;
+<div class="key"><h4>S-I-R disease model</h4>$\frac{dS}{dt}=-aSI$<br>$\frac{dI}{dt}=aSI-bI=I(aS-b)$<br>$\frac{dR}{dt}=bI$<br>$S+I+R$ stays constant. Average time sick: $\frac1b$.</div>
+<div class="key"><h4>S-I-R: threshold and vaccination</h4>Threshold: $S=\frac ba$, where $I$ peaks.<br>$S>\frac ba$: $I$ rises. $\;S<\frac ba$: $I$ falls.<br>No epidemic if $S_0\le\frac ba$.<br>Number to vaccinate $=S_0-\frac ba$, rounded up.</div></div></section>`;
 })();
