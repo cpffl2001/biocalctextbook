@@ -98,7 +98,6 @@ mark.pink{background:var(--pinkbg);color:var(--pink);outline:2px solid var(--pin
 .chead .lead{font:600 15px Lexend,sans-serif;color:#ffe95c;margin-bottom:8px}
 .chead h1{color:#fff}
 .chead p{color:#e7ecff;max-width:46em;margin:12px 0 0}
-.chead .src{font-size:15px;color:#c8d3ff;margin-top:8px}
 .secnav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 0;scrollbar-width:thin}
 .secnav button{flex:none;min-height:40px;padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:15px "Source Sans 3",sans-serif;cursor:pointer;white-space:nowrap}
 .secnav button:hover{background:rgba(255,255,255,.14)}

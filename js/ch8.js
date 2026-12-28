@@ -6,7 +6,6 @@
     n: 8, id: "ch8", short: "Diff. equations", title: "Differential Equations",
     topics: "What a differential equation says, checking solutions, Euler's method, Newton's law of cooling, growth and decay, half-life, rate in and rate out, equilibrium, the S-I-R model of disease",
     intro: "Biology usually tells us how fast something changes, not what it equals. A differential equation is that rule written in symbols. We approximate its solutions with Euler's method and solve the most important ones exactly.",
-    src: "Lecture Notes 14, Groupwork 13 and 14, and Homework 13 and 14.",
     sections: [
       {
         id: "what", t: "What is a differential equation?",

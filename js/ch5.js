@@ -4,7 +4,6 @@
     n: 5, id: "ch5", short: "Accumulation", title: "Distance and Accumulated Change",
     topics: "Distance from velocity, area under a rate curve, upper and lower estimates, left and right sums, total change",
     intro: "Derivatives turn an amount into a rate. Now we go the other way: if we know how fast something is changing, how much has it changed in total? The answer is an area.",
-    src: "Lecture Notes 7, Groupwork 8 and Homework 7.",
     sections: [
       {
         id: "distance", t: "Distance is the area under velocity",

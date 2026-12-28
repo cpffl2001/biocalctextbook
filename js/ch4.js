@@ -4,7 +4,6 @@
     n: 4, id: "ch4", short: "Applications", title: "Derivative Applications",
     topics: "Critical points, increasing and decreasing, concavity and inflection points, global max and min, optimization, surge and logistic models",
     intro: "Where is a population growing fastest? When does a drug peak? What dose gives the biggest effect? Setting a derivative equal to zero answers all of these.",
-    src: "Homework 6 (Derivative Applications), with the factoring review from Homework 2.",
     sections: [
       {
         id: "critical", t: "Critical points and where f rises or falls",

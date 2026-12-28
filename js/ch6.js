@@ -4,7 +4,6 @@
     n: 6, id: "ch6", short: "Antiderivatives", title: "Antiderivatives",
     topics: "Undoing a derivative, the +C family, power rule in reverse, 1/x, e^(kx) and a^x, initial conditions",
     intro: "An antiderivative runs the derivative rules backwards: given a rate, find a function that has that rate. It is the key that turns the area problems of Chapter 5 into exact answers.",
-    src: "Homework 8 (Antiderivatives), Groupwork 8 and Homework 10.",
     sections: [
       {
         id: "idea", t: "Undoing a derivative",

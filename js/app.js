@@ -82,7 +82,7 @@
     navChips(c.id);
     document.title = `Ch ${c.n} ${c.short} · MAT 1193`;
     const list = CH(), i = list.indexOf(c), prev = list[i - 1], next = list[i + 1];
-    app.innerHTML = `<header class="chead"><div class="cheadin"><div class="lead">Chapter ${c.n}</div><h1>${c.title}</h1><p>${c.intro}</p><div class="src">Built from ${c.src}</div>
+    app.innerHTML = `<header class="chead"><div class="cheadin"><div class="lead">Chapter ${c.n}</div><h1>${c.title}</h1><p>${c.intro}</p>
       <nav class="secnav" aria-label="Sections">${c.sections.map((s, k) => `<button data-go="s-${s.id}">${c.n}.${k + 1} ${s.t}</button>`).join("")}${BOOK.fields && BOOK.fields[c.id] ? `<button data-go="s-fields">Applications by field</button>` : ""}</nav></div></header>
       <main class="book">${c.sections.map((s, k) => `<section class="sec" id="s-${s.id}"><h2><span class="sn">${c.n}.${k + 1}</span>${s.t}</h2>${s.html}
         ${s.probs && s.probs.length ? `<div class="practice"><h3>Practice ${c.n}.${k + 1}</h3><div class="plist" data-sec="${s.id}"></div></div>` : ""}</section>`).join("")}
