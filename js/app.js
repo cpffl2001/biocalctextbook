@@ -71,7 +71,7 @@
         <li>Finish the <b>practice</b> at the end of each section. Answers are checked instantly; progress is saved in this browser.</li>
         <li>Keep the <a href="#formulas">formula sheet</a> open while you do homework.</li></ul>
         <h3>Running Python code</h3>
-        <p class="inputhelp">Every chapter ends with <b>Run the code</b>. Pick your field, copy the program and paste it into the <a href="${LAB}" target="_blank" rel="noopener">course Python page<span class="sr"> (opens in a new tab)</span></a>. It runs in your browser and draws the graph, with nothing to install. Then change a number and see what happens.</p>
+        <p class="inputhelp">Every chapter ends with <b>Run the code</b>. Pick your field, copy the program and paste it into the <a href="${LAB}" target="_blank" rel="noopener">course Python page<span class="sr"> (opens in a new tab)</span></a>. It runs in your browser and draws the graph, with nothing to install. Then change one number to a value you pick yourself, explain what happened, and export your work as a PDF.</p>
         <h3>Typing answers</h3>
         <p class="inputhelp">Use <code>^</code> for powers, <code>sqrt( )</code>, <code>ln( )</code> and <code>e^(2x)</code>. Put exponents in parentheses: <code>e^(-0.14t)</code>. Fractions like <code>128/3</code> are fine for numbers. For antiderivatives, <code>+ C</code> is optional.</p>
         <h3>Accessibility</h3>
@@ -96,7 +96,17 @@
         <pre id="runcode" tabindex="0" role="region" aria-label="Python program"></pre>
         <details class="ex"><summary><h4>Check your output</h4><span class="q">Run the code first, then compare.</span></summary><div class="work" id="codesee"></div></details>
         <h3>What the code is doing</h3><ol>${d.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
-        <div class="practice"><h3>Your turn: change the code</h3><div class="plist" id="codeprobs"></div></div></section>`;
+        <h3>Check yourself: change one number</h3><p>Everyone gets the same answer here, so you can be sure you are changing the code correctly.</p>
+        <div class="practice"><div class="plist" id="codeprobs"></div></div>
+        <h3>Your turn: pick your own value</h3><div id="codeown"></div></section>`;
+  /* where the student's one number is, and what to do with it */
+  const ownSteps = (o) => { const num = (x) => Number(x).toLocaleString("en-US"); return `<p>Now make the program your own. You change <b>one number</b>, and you choose what it is, so your results are your own.</p>
+        <ol><li>Copy the program above again and paste a fresh copy into the Python page, so any earlier change is gone. Find the comment that starts with <code>CHANGE THIS NUMBER</code>. The line right below it is the one to change:
+        <pre class="ownline"># CHANGE THIS NUMBER: ...\n${o.v} = <mark>${o.was}</mark></pre></li>
+        <li>Delete only the <code>${o.was}</code> and type your own value, <b>from ${num(o.lo)} to ${num(o.hi)}</b>. Decimals are fine. This number is ${o.m}. Leave everything else alone.</li>
+        <li>Press <b>Run</b>. Compare the new output and graph with the ones you got before.</li>
+        <li>Scroll down to <b>Explain and summarize</b>. Write which value you picked, explain what changed and why, and summarize what your results mean.</li>
+        <li>Press <b>Export to PDF</b>. The PDF has your code, output, graph and writing in one file.</li></ol>`; };
   function showCode(id, k) {
     const d = BOOK.code[id].f[k], el = (i) => document.getElementById(i);
     el("codename").textContent = d.name;
@@ -106,6 +116,7 @@
     BOOK.tex(el("codeq"));
     BOOK.tex(el("codesee"));
     BOOK.renderProblems(el("codeprobs"), id, "code-" + k, [d.p]);
+    el("codeown").innerHTML = ownSteps(d.own);
   }
 
   function chapter(c) {
