@@ -255,5 +255,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .codestory{background:var(--soft);border-radius:10px;padding:16px;margin:16px 0}
 .codestory h3{margin-top:0}
 .codestory p{margin:0}
+.ownline{margin:8px 0;font-weight:600}
+.ownline mark{background:#ffe45c;color:#1d1d1f;padding:1px 6px;border-radius:4px}
 #s-code .ex>summary::after{content:"Show the results"}
 #s-code .ex[open]>summary::after{content:"Hide the results"}
