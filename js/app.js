@@ -5,7 +5,7 @@
   const chips = document.getElementById("chips");
   const CH = () => BOOK.chapters.slice().sort((a, b) => a.n - b.n);
 
-  const probCount = (c) => c.sections.reduce((s, x) => s + (x.probs ? x.probs.length : 0), 0) + (BOOK.fields && BOOK.fields[c.id] ? Object.values(BOOK.fields[c.id]).reduce((s, l) => s + l.length, 0) : 0);
+  const probCount = (c) => c.sections.reduce((s, x) => s + (x.probs ? x.probs.length : 0), 0) + (BOOK.fields && BOOK.fields[c.id] ? Object.values(BOOK.fields[c.id]).reduce((s, l) => s + l.length, 0) : 0) + (BOOK.code && BOOK.code[c.id] ? Object.keys(BOOK.code[c.id].f).length : 0);
   const solvedIn = (c) => { const s = BOOK.store.get("solved", {}); return Object.keys(s).filter((k) => k.startsWith(c.id + "-")).length; };
 
   function navChips(cur) {
@@ -46,6 +46,8 @@
     const tl = root.querySelector("#tl"); tl.setAttribute("x", x0 + 16); tl.setAttribute("y", y0 + 30);
   }
 
+  const LAB = "https://cpffl2001.github.io/calculus/python.html";
+
   function home() {
     navChips("");
     document.title = "MAT 1193 Calculus Textbook";
@@ -58,7 +60,8 @@
       <div class="lead">MAT 1193 · Calculus for the Biosciences</div>
       <h1>Calculus for the life sciences, one rate of change at a time</h1>
       <p class="by">By Cindy Roberts, Department of Mathematics, UTSA</p>
-      <p>Eight chapters, each with worked examples, graphs you can move, and practice problems that check your answer as you type.</p>
+      <p>Eight chapters, each with worked examples, graphs you can move, and practice problems that check your answers.</p>
+      <p><b>Run real Python code in every chapter.</b> Pick your field, from biology to neuroscience, and graph a problem from it. No coding experience needed.</p>
       <a class="cta" href="#ch1">Start with Chapter 1</a>
       </div><div class="art">${HERO_ART}</div></div></section>
       <div class="wrap"><div class="homegrid"><div><h2>Chapters</h2><div class="toc">${rows}</div></div>
@@ -67,6 +70,8 @@
         <li>Move the sliders and drag the points in every <b>Try it</b> graph.</li>
         <li>Finish the <b>practice</b> at the end of each section. Answers are checked instantly; progress is saved in this browser.</li>
         <li>Keep the <a href="#formulas">formula sheet</a> open while you do homework.</li></ul>
+        <h3>Running Python code</h3>
+        <p class="inputhelp">Every chapter ends with <b>Run the code</b>. Pick your field, copy the program and paste it into the <a href="${LAB}" target="_blank" rel="noopener">course Python page<span class="sr"> (opens in a new tab)</span></a>. It runs in your browser and draws the graph, with nothing to install. Then change a number and see what happens.</p>
         <h3>Typing answers</h3>
         <p class="inputhelp">Use <code>^</code> for powers, <code>sqrt( )</code>, <code>ln( )</code> and <code>e^(2x)</code>. Put exponents in parentheses: <code>e^(-0.14t)</code>. Fractions like <code>128/3</code> are fine for numbers. For antiderivatives, <code>+ C</code> is optional.</p>
         <h3>Accessibility</h3>
@@ -78,17 +83,43 @@
     window.scrollTo(0, 0);
   }
 
+  /* "Run the code": the fixed parts of the section; showCode fills in the chosen field */
+  const codeSection = (d) => `<section class="sec" id="s-code"><h2>Run the code</h2><p>${d.idea} You don't need to know Python, and there is nothing to install.</p>
+        <div class="fields" role="group" aria-label="Choose a field for the program">${BOOK.fieldNames.map(([k, l]) => `<button class="fbtn" data-field="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
+        <div class="codestory"><h3 id="codename"></h3><p id="codeq"></p></div>
+        <h3>How to run it</h3>
+        <ol><li>Press <b>Copy code</b> below.</li>
+        <li>Open the <a href="${LAB}" target="_blank" rel="noopener">course Python page<span class="sr"> (opens in a new tab)</span></a>. Wait until its button says <b>Run</b>, which takes 10 to 20 seconds the first time.</li>
+        <li>Press <b>Clear code</b> on that page, click in the empty box and paste (Ctrl+V, or ⌘V on a Mac).</li>
+        <li>Press <b>Run</b>. The numbers appear under Output. Scroll down to see your graph.</li></ol>
+        <div class="codehead"><b>Python</b><span class="codebtns"><button class="btn ghost" data-copy="runcode">Copy code</button><a class="btn" href="${LAB}" target="_blank" rel="noopener">Open the Python page<span class="sr"> (opens in a new tab)</span></a></span></div>
+        <pre id="runcode" tabindex="0" role="region" aria-label="Python program"></pre>
+        <details class="ex"><summary><h4>Check your output</h4><span class="q">Run the code first, then compare.</span></summary><div class="work" id="codesee"></div></details>
+        <h3>What the code is doing</h3><ol>${d.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
+        <div class="practice"><h3>Your turn: change the code</h3><div class="plist" id="codeprobs"></div></div></section>`;
+  function showCode(id, k) {
+    const d = BOOK.code[id].f[k], el = (i) => document.getElementById(i);
+    el("codename").textContent = d.name;
+    el("codeq").innerHTML = d.s;
+    el("runcode").textContent = BOOK.program(id, k);
+    el("codesee").innerHTML = `<p>${d.see}</p>`;
+    BOOK.tex(el("codeq"));
+    BOOK.tex(el("codesee"));
+    BOOK.renderProblems(el("codeprobs"), id, "code-" + k, [d.p]);
+  }
+
   function chapter(c) {
     navChips(c.id);
     document.title = `Ch ${c.n} ${c.short} · MAT 1193`;
     const list = CH(), i = list.indexOf(c), prev = list[i - 1], next = list[i + 1];
     app.innerHTML = `<header class="chead"><div class="cheadin"><div class="lead">Chapter ${c.n}</div><h1>${c.title}</h1><p>${c.intro}</p>
-      <nav class="secnav" aria-label="Sections">${c.sections.map((s, k) => `<button data-go="s-${s.id}">${c.n}.${k + 1} ${s.t}</button>`).join("")}${BOOK.fields && BOOK.fields[c.id] ? `<button data-go="s-fields">Applications by field</button>` : ""}</nav></div></header>
+      <nav class="secnav" aria-label="Sections">${c.sections.map((s, k) => `<button data-go="s-${s.id}">${c.n}.${k + 1} ${s.t}</button>`).join("")}${BOOK.fields && BOOK.fields[c.id] ? `<button data-go="s-fields">Applications by field</button>` : ""}${BOOK.code && BOOK.code[c.id] ? `<button data-go="s-code">Run the code</button>` : ""}</nav></div></header>
       <main class="book">${c.sections.map((s, k) => `<section class="sec" id="s-${s.id}"><h2><span class="sn">${c.n}.${k + 1}</span>${s.t}</h2>${s.html}
         ${s.probs && s.probs.length ? `<div class="practice"><h3>Practice ${c.n}.${k + 1}</h3><div class="plist" data-sec="${s.id}"></div></div>` : ""}</section>`).join("")}
       ${BOOK.fields && BOOK.fields[c.id] ? `<section class="sec" id="s-fields"><h2>Applications by field</h2><p>Pick your field to practice this chapter's ideas on problems from your area. You can switch fields at any time.</p>
         <div class="fields" role="group" aria-label="Choose a field">${BOOK.fieldNames.map(([k, l]) => `<button class="fbtn" data-field="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
         <div id="fieldfig"></div><div class="practice"><div class="plist" id="fieldprobs" aria-live="polite"></div></div></section>` : ""}
+      ${BOOK.code && BOOK.code[c.id] ? codeSection(BOOK.code[c.id]) : ""}
       <nav class="pager">${prev ? `<a href="#${prev.id}"><small>Previous</small>Chapter ${prev.n}: ${prev.title}</a>` : `<a href="#home"><small>Back to</small>All chapters</a>`}
       ${next ? `<a class="nx" href="#${next.id}"><small>Next</small>Chapter ${next.n}: ${next.title}</a>` : `<a class="nx" href="#formulas"><small>Next</small>Formula sheet</a>`}</nav></main>`;
     BOOK.tex(app.querySelector(".chead"));
@@ -112,6 +143,7 @@
         BOOK.renderProblems(fhost, c.id, "f-" + k, BOOK.fields[c.id][k]);
         const ff = app.querySelector("#fieldfig");
         if (ff && BOOK.fig) ff.innerHTML = BOOK.fig("f-" + k, "fieldphoto");
+        if (BOOK.code && BOOK.code[c.id]) showCode(c.id, k);
       };
       app.querySelectorAll(".fbtn").forEach((b) => b.addEventListener("click", () => pick(b.dataset.field)));
       pick(BOOK.store.get("field", "bio"));
