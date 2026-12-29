@@ -98,9 +98,9 @@
         <h3>What the code is doing</h3><ol>${d.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
         <h3>Check yourself: change one number</h3><p>Everyone gets the same answer here, so you can be sure you are changing the code correctly.</p>
         <div class="practice"><div class="plist" id="codeprobs"></div></div>
-        <h3>Your turn: pick your own value</h3><div id="codeown"></div></section>`;
+        <h3>Your turn: change the code</h3><div id="codeown"></div></section>`;
   /* where the student's one number is, and what to do with it */
-  const ownSteps = (o) => { const num = (x) => Number(x).toLocaleString("en-US"); return `<p>Now make the program your own. You change <b>one number</b>, and you choose what it is, so your results are your own.</p>
+  const ownSteps = (o) => { const num = (x) => Number(x).toLocaleString("en-US"); return `<p>Now make the program your own. You change <b>one number</b>. Pick your own value, not the one in the textbook, so your results are your own.</p>
         <ol><li>Copy the program above again and paste a fresh copy into the Python page, so any earlier change is gone. Find the comment that starts with <code>CHANGE THIS NUMBER</code>. The line right below it is the one to change:
         <pre class="ownline"># CHANGE THIS NUMBER: ...\n${o.v} = <mark>${o.was}</mark></pre></li>
         <li>Delete only the <code>${o.was}</code> and type your own value, <b>from ${num(o.lo)} to ${num(o.hi)}</b>. Decimals are fine. This number is ${o.m}. Leave everything else alone.</li>
