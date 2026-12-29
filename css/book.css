@@ -247,3 +247,13 @@ table.credits td:first-child{width:96px}
 table.credits td:nth-child(2){min-width:180px}
 figure.photo.fieldphoto{max-width:520px;margin:14px auto 18px}
 figure.photo.fieldphoto img{max-height:340px}
+
+/* run the code */
+.codehead{flex-wrap:wrap;gap:8px}
+.codebtns{display:flex;flex-wrap:wrap;gap:8px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.codestory{background:var(--soft);border-radius:10px;padding:16px;margin:16px 0}
+.codestory h3{margin-top:0}
+.codestory p{margin:0}
+#s-code .ex>summary::after{content:"Show the results"}
+#s-code .ex[open]>summary::after{content:"Hide the results"}

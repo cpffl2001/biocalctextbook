@@ -14,6 +14,9 @@ Editing content: each chapter lives in its own file, js/ch1.js ... js/ch8.js.
   type "num" (number, optional tol), "expr" (expression, variable v),
   "anti" (antiderivative, +C optional) or "mc" (choices + index a).
 - Interactive graphs are placed with <div data-widget="name"></div> (see js/widgets.js).
+- "Run the code" programs (one per field in every chapter) are in js/code.js: a program template
+  per chapter, plus each field's story, numbers, expected output and "Your turn" problem.
+  If you change a number, run the program again and update its `see` text and answer.
 Math is rendered with KaTeX loaded from cdnjs; student progress is saved in their browser only.
 
 ## Images
